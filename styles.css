@@ -51,6 +51,10 @@ h1 {
     line-height: 1.1;
 }
 
+.project h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
 h1 em {
     display: block;
     font-weight: 400;
@@ -85,4 +89,10 @@ h1 em {
         grid-template-columns: 1fr;
         gap: 20px;
     }
+}
+
+.project-status {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
