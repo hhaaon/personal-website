@@ -82,10 +82,23 @@ h1 em {
     display: block;
 }
 
+.about {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    border-top: 1px solid #C8BFB3;
+    margin-top: 80px;
+    padding-top: 32px;
+}
+
 /* Responsive overrides */
 @media (max-width: 640px) {
     .hero-details,
     .project-details {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .about {
         grid-template-columns: 1fr;
         gap: 20px;
     }
