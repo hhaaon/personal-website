@@ -1,28 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>GProckstar | Software Builder</title>
-    <meta
-        name="description"
-        content="Explore the projects, experiments, and ideas of GProckstar, an Independent software builder."
-    >
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-    <title>Personal Website</title>
+    <title>GProckstar | Software Builder</title>
+    <meta
+        name="description"
+        content="Explore the projects, experiments, and ideas of GProckstar, an independent software builder."
+    >
     <link rel="stylesheet" href="./styles.css">
 </head>
+<script src="navigation.js" defer></script>
 <body>
 
     <!-- Your header goes here -->
     <header>
         <span>GProckstar</span>
 
-        <nav aria-label="Primary navigation">
+        <button
+            type="button"
+            class="menu-toggle"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+        >
+            Menu
+        </button>
+
+        <nav id="primary-nav" aria-label="Primary navigation">
             <a href="#work">WORK</a>
             <a href="#about">ABOUT</a>
             <a href="#contact">CONTACT</a>
-        </nav>
     </header>
 
     <!-- Your main content goes here -->

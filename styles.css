@@ -117,6 +117,10 @@ h1 em {
     color: #EAE4DA;
 }
 
+.menu-toggle {
+    display: none;
+}
+
 /* Responsive overrides */
 @media (max-width: 640px) {
     .hero-details,
@@ -127,6 +131,25 @@ h1 em {
     .about {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+    .menu-toggle {
+        display: block;
+    }
+
+    header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+    }
+
+    header nav.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
