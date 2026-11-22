@@ -1,16 +1,15 @@
+const copyButton = document.getElementById("copy-project-link");
 
-const button = document.querySelector("#copy-project-link");
-
-button.addEventListener("click",async function () {
-    const url = window.location.href;
+copyButton.addEventListener("click", async () => {
+    copyButton.disabled = true;
 
     try {
-        await navigator.clipboard.writeText(url);
-
-        button.textContent = "Link copied!";
+        await navigator.clipboard.writeText(window.location.href);
+        copyButton.textContent = "Link copied!";
     } catch (error) {
-        // TODO 3
-        button.textContent = "Copy failed";
-        console.error("Clipboard operation failed:", error);
+        console.error("Failed to copy project link:", error);
+        copyButton.textContent = "Copy failed";
+    } finally {
+        copyButton.disabled = false;
     }
 });

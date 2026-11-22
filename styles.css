@@ -182,3 +182,7 @@ h1 em {
     outline: 2px solid currentColor;
     outline-offset: 4px;
 }
+
+#post p {
+    white-space: pre-wrap;
+}
