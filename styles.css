@@ -1,5 +1,8 @@
 
-/* Global styles */
+/* ========================================
+   1. GLOBAL STYLES
+======================================== */
+
 body {
     margin: 0;
     background-color: #EAE4DA;
@@ -17,7 +20,21 @@ p {
     color: #655F59;
 }
 
-/* Header */
+main a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+main a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   2. HEADER AND NAVIGATION
+======================================== */
+
 header {
     display: flex;
     justify-content: space-between;
@@ -45,7 +62,15 @@ header nav a:focus-visible {
     outline-offset: 4px;
 }
 
-/* Hero */
+.menu-toggle {
+    display: none;
+}
+
+
+/* ========================================
+   3. HOMEPAGE HERO
+======================================== */
+
 .hero {
     padding-block: 40px 96px;
     max-width: 1000px;
@@ -57,10 +82,6 @@ h1 {
     line-height: 1.1;
 }
 
-.project h3 {
-    font-family: Georgia, "Times New Roman", serif;
-}
-
 h1 em {
     display: block;
     font-weight: 400;
@@ -70,12 +91,17 @@ h1 em {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
+
     border-top: 1px solid #C8BFB3;
     padding-top: 24px;
     margin-top: 48px;
 }
 
-/* Project showcase */
+
+/* ========================================
+   4. HOMEPAGE PROJECT SHOWCASE
+======================================== */
+
 .project-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -88,14 +114,35 @@ h1 em {
     display: block;
 }
 
+.project h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.project-status {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+
+/* ========================================
+   5. ABOUT SECTION
+======================================== */
+
 .about {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 48px;
+
     border-top: 1px solid #C8BFB3;
     margin-top: 80px;
     padding-top: 32px;
 }
+
+
+/* ========================================
+   6. CONTACT FOOTER
+======================================== */
 
 #contact {
     background-color: #2D2926;
@@ -117,21 +164,270 @@ h1 em {
     color: #EAE4DA;
 }
 
-.menu-toggle {
-    display: none;
+.contact-inner {
+    max-width: 1100px;
+    margin-inline: auto;
 }
 
-/* Responsive overrides */
+
+/* ========================================
+   7. PROJECT DETAIL PAGE
+======================================== */
+
+.project-page h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.project-page > header {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.project-page header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-page header a:hover {
+    text-decoration: underline;
+}
+
+.project-page header a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   8. BLOG ARTICLE
+======================================== */
+
+#post p {
+    white-space: pre-wrap;
+}
+
+
+/* ========================================
+   9. KNOWLEDGE OS CASE STUDY
+======================================== */
+
+.case-study {
+    max-width: 900px;
+}
+
+/* Introduction */
+
+.case-study-hero {
+    padding-block: 48px 64px;
+}
+
+.case-study-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #655F59;
+}
+
+.case-study h1 {
+    margin-block: 24px;
+}
+
+.case-study-intro {
+    max-width: 700px;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    line-height: 1.5;
+}
+
+/* Project links and buttons */
+
+.case-study-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.case-study a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.case-study a:focus-visible,
+.case-study button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.case-study button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #655F59;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.case-study button:hover {
+    background: #DDD5CA;
+}
+
+/* Screenshot */
+
+.case-study-preview {
+    margin: 0 0 80px;
+}
+
+.case-study-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #C8BFB3;
+    box-sizing: border-box;
+}
+
+.case-study-preview figcaption {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: #655F59;
+}
+
+/* Content sections */
+
+.case-study-section {
+    border-top: 1px solid #C8BFB3;
+    padding-block: 48px 72px;
+}
+
+.case-study-section h2,
+.case-study-end h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.2;
+    font-weight: 400;
+    max-width: 750px;
+}
+
+.case-study-section h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+}
+
+.case-study-section > p:not(.case-study-label) {
+    max-width: 720px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+
+/* ========================================
+   10. FEATURE GRID
+======================================== */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.feature-item {
+    border: 1px solid #C8BFB3;
+    padding: 24px;
+}
+
+.feature-item h3 {
+    margin-top: 0;
+}
+
+.feature-item p {
+    line-height: 1.65;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   11. TECHNOLOGY AND LIMITATIONS
+======================================== */
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin-block: 24px 32px;
+}
+
+.technology-list li {
+    padding: 8px 12px;
+    border: 1px solid #C8BFB3;
+    font-size: 0.875rem;
+}
+
+.limitations-list {
+    padding-left: 24px;
+    color: #655F59;
+    line-height: 1.75;
+}
+
+.limitations-list li {
+    margin-bottom: 12px;
+}
+
+
+/* ========================================
+   12. CASE STUDY FINAL SECTION
+======================================== */
+
+.case-study-end {
+    background: #2D2926;
+    color: #EAE4DA;
+    padding: 40px;
+    margin-block: 24px 64px;
+}
+
+.case-study-end p {
+    color: #C8BFB3;
+    line-height: 1.7;
+}
+
+.case-study-end a {
+    display: inline-block;
+    margin-top: 16px;
+    color: #EAE4DA;
+}
+
+
+/* ========================================
+   13. RESPONSIVE STYLES
+
+   Keep mobile overrides AFTER desktop
+   styles so they take precedence.
+======================================== */
+
 @media (max-width: 640px) {
+
+    /* Homepage layouts */
+
     .hero-details,
     .project-details {
         grid-template-columns: 1fr;
         gap: 20px;
     }
+
+    .hero {
+        padding-bottom: 48px;
+    }
+
     .about {
         grid-template-columns: 1fr;
         gap: 20px;
     }
+
+    /* Mobile navigation */
+
     .menu-toggle {
         display: block;
     }
@@ -151,38 +447,32 @@ h1 em {
         flex-direction: column;
         align-items: flex-start;
     }
-}
 
-.project-status {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
+    /* Knowledge OS project page */
 
-.contact-inner {
-    max-width: 1100px;
-    margin-inline: auto
-}
+    .case-study-hero {
+        padding-block: 24px 48px;
+    }
 
-/* Project detail page */
-.project-page h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-}
+    .case-study-preview {
+        margin-bottom: 48px;
+    }
 
-.project-page header a {
-    color: inherit;
-    text-decoration: none;
-}
+    .case-study-section {
+        padding-block: 32px 48px;
+    }
 
-.project-page header a:hover {
-    text-decoration: underline;
-}
+    /* One feature card per row on mobile */
 
-.project-page header a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-}
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
 
-#post p {
-    white-space: pre-wrap;
+    .feature-item {
+        padding: 20px;
+    }
+
+    .case-study-end {
+        padding: 24px;
+    }
 }

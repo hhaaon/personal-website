@@ -1,81 +1,304 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Knowledge OS | GProckstar</title>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Knowledge OS | GProckstar</title>
+    <meta
+        name="description"
+        content="Explore Knowledge OS, a local-first, AI-assisted personal knowledge management project."
+    >
+
     <link rel="stylesheet" href="../styles.css">
+    <script src="../project.js" defer></script>
 </head>
-<script src="../project.js" defer></script>
+
 <body class="project-page">
+
     <header>
-        <a href="../index.html#work">Back to Selected Work</a>
+        <a href="../index.html#work">
+            &larr; Back to Selected Work
+        </a>
     </header>
 
-    <main>
-        <h1>Knowledge OS</h1>
+    <main class="case-study">
 
-        <p>
-            Knowledge OS helps you understand, organize, explore, and learn from knowledge stored in Markdown files.
-        </p>
+        <!-- Project introduction -->
+        <section class="case-study-hero">
+            <p class="case-study-label">
+                PERSONAL PROJECT / EARLY DEVELOPMENT
+            </p>
 
-        <section>
-            <h2>The Problems</h2>
+            <h1>Knowledge OS</h1>
+
+            <p class="case-study-intro">
+                A local-first, AI-assisted application designed
+                to help turn stored knowledge into useful insights
+                and learning experiences.
+            </p>
+
+            <div class="case-study-actions">
+                <a
+                    href="https://github.com/hhaaon/Knowledge-OS"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View Source on GitHub
+                </a>
+
+                <button
+                    type="button"
+                    id="copy-project-link"
+                >
+                    Copy Project Link
+                </button>
+            </div>
+        </section>
+
+        <!-- Project screenshot -->
+        <figure class="case-study-preview">
+            <img
+                src="../images/Knowledge-OS.png"
+                alt="Knowledge OS application interface showing a knowledge library and a question input"
+                loading="lazy"
+            >
+
+            <figcaption>
+                Knowledge OS — local application interface.
+            </figcaption>
+        </figure>
+
+        <!-- The problem -->
+        <section class="case-study-section">
+            <p class="case-study-label">01 / THE PROBLEM</p>
+
+            <h2>Collecting knowledge is not the same as using it.</h2>
+
             <p>
-                <p>
-                    I have accumulated hundreds of notes containing ideas, lessons, and valuable information. 
-                    However, storing knowledge doesn't mean I can easily find or apply it when facing a real problem.
-                </p>
-                
-                <P>
-                    I started building Knowledge OS to explore how software and AI could help me rediscover relevant knowledge, 
-                    recognize useful connections, and apply what I've learned in everyday situations.
-                </P>
-                
+                Over time, I accumulated hundreds of Markdown
+                notes containing ideas, lessons, and useful
+                information.
+            </p>
+
+            <p>
+                But storing information did not mean I could
+                easily find or apply it when facing a real
+                problem.
+            </p>
+
+            <p>
+                I started Knowledge OS to explore whether
+                software and AI could help me rediscover
+                relevant knowledge, recognize connections,
+                and use what I had already learned.
             </p>
         </section>
 
-        <section>
-            <h2>The Approach</h2>
-             <p>
-                Knowledge OS is a local-first prototype that reads
-                Markdown notes, extracts passages, and searches for
-                potentially relevant knowledge. A local language model
-                helps evaluate whether retrieved information is useful
-                for a user's situation.
+        <!-- Current functionality -->
+        <section class="case-study-section">
+            <p class="case-study-label">02 / CURRENT FEATURES</p>
+
+            <h2>What Knowledge OS can do</h2>
+
+            <p>
+                The project is an experimental local application.
+                Its current implementation includes several
+                knowledge discovery and learning workflows.
+            </p>
+
+            <div class="feature-grid">
+
+                <article class="feature-item">
+                    <h3>Knowledge Discovery</h3>
+                    <p>
+                        Ask a question or describe a situation.
+                        The application searches existing notes
+                        for potentially relevant knowledge and
+                        uses a local language model to help
+                        evaluate it.
+                    </p>
+                </article>
+
+                <article class="feature-item">
+                    <h3>Knowledge Library</h3>
+                    <p>
+                        Browse Markdown notes by folder
+                        and read their contents through
+                        the application interface.
+                    </p>
+                </article>
+
+                <article class="feature-item">
+                    <h3>AI Note Enhancement</h3>
+                    <p>
+                        Generate learning-oriented versions
+                        of notes, including questions designed
+                        to support active recall. Original notes
+                        are preserved.
+                    </p>
+                </article>
+
+                <article class="feature-item">
+                    <h3>Batch Enhancement</h3>
+                    <p>
+                        Process multiple notes and save
+                        enhanced versions separately from
+                        the original knowledge vault.
+                    </p>
+                </article>
+
+                <article class="feature-item">
+                    <h3>Active Recall</h3>
+                    <p>
+                        Answer learning questions and receive
+                        AI-assisted feedback. Review results
+                        are not yet persisted between sessions.
+                    </p>
+                </article>
+
+                <article class="feature-item">
+                    <h3>Optional Web Research</h3>
+                    <p>
+                        Supplement local notes with external
+                        research when internet access is
+                        explicitly enabled.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Technical approach -->
+        <section class="case-study-section">
+            <p class="case-study-label">03 / THE APPROACH</p>
+
+            <h2>Built around local knowledge.</h2>
+
+            <p>
+                Knowledge OS reads Markdown files from a
+                personal knowledge vault and extracts passages
+                that can be searched.
             </p>
 
             <p>
-                The system is still experimental, and it may fail to
-                identify genuinely useful connections.
+                Semantic retrieval helps identify potentially
+                relevant passages. A locally running language
+                model can then help assess their usefulness
+                in the context of a question or situation.
+            </p>
+
+            <p>
+                The application also provides interfaces
+                for exploring notes, generating learning
+                exercises, and evaluating recall.
+            </p>
+
+            <h3>Technology</h3>
+
+            <ul class="technology-list">
+                <li>Python</li>
+                <li>Streamlit</li>
+                <li>Ollama and Qwen</li>
+                <li>Sentence Transformers</li>
+                <li>Markdown / Obsidian</li>
+                <li>Tavily (optional)</li>
+                <li>pytest</li>
+            </ul>
+
+            <p>
+                The original vault remains read-only in the
+                documented workflows. Enhanced notes are
+                written to a separate location.
             </p>
         </section>
 
-        <section>
-            <h2>What I've Learned and Limitation</h2>
+        <!-- Lessons -->
+        <section class="case-study-section">
+            <p class="case-study-label">04 / LESSONS LEARNED</p>
+
+            <h2>Relevant information is not always useful information.</h2>
 
             <p>
-                During my experiments with Knowledge OS, 
-                I discovered that semantic similarity does not always mean practical usefulness. 
-                Sometimes, the system retrieves passages that are closely related to the user's question 
-                but do not actually help solve the underlying problem. 
-                This taught me that finding relevant information is not enough; 
-                the system also needs to evaluate whether that information is useful in the given context.
+                One important lesson from building Knowledge OS
+                is that semantic similarity does not guarantee
+                practical usefulness.
             </p>
 
             <p>
-                LLM answers and evaluations may contain errors.
-                Generated insights require user verification.
-                Active-recall results are not yet persisted.
-                Spaced repetition is not implemented.
-                Advanced knowledge-connection discovery remains experimental.
-                Public hosting, authentication, and multi-user access are not supported.
+                A retrieved passage may be closely related
+                to a question without helping solve the
+                underlying problem.
+            </p>
+
+            <p>
+                This changed how I think about AI-assisted
+                knowledge systems. Retrieval is only one
+                part of the problem. The application also
+                needs to evaluate context, usefulness,
+                and the quality of its evidence.
             </p>
         </section>
-        <button type="button" id="copy-project-link">
-             Copy project link
-        </button>
+
+        <!-- Limitations -->
+        <section class="case-study-section">
+            <p class="case-study-label">05 / LIMITATIONS</p>
+
+            <h2>Still experimental.</h2>
+
+            <p>
+                Knowledge OS is an early personal-use
+                application, not a finished product.
+            </p>
+
+            <ul class="limitations-list">
+                <li>
+                    AI-generated answers and evaluations
+                    may contain errors and require verification.
+                </li>
+                <li>
+                    Advanced discovery of non-obvious
+                    knowledge connections remains experimental.
+                </li>
+                <li>
+                    Active-recall results are not yet persisted.
+                </li>
+                <li>
+                    Spaced repetition is not implemented.
+                </li>
+                <li>
+                    Public hosting, authentication, and
+                    multi-user access are not supported.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Final action -->
+        <section class="case-study-end">
+            <p class="case-study-label">EXPLORE THE PROJECT</p>
+
+            <h2>Built to learn, experiment, and improve.</h2>
+
+            <p>
+                Knowledge OS continues to evolve through
+                experiments in software engineering,
+                knowledge retrieval, and local AI.
+            </p>
+
+            <a
+                href="https://github.com/hhaaon/Knowledge-OS"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Explore the GitHub Repository
+            </a>
+        </section>
+
     </main>
+
 </body>
 </html>
