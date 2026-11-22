@@ -1,20 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>GProckstar | Software Builder</title>
+
     <meta
         name="description"
         content="Explore the projects, experiments, and ideas of GProckstar, an independent software builder."
     >
+
     <link rel="stylesheet" href="./styles.css">
+    <script src="./navigation.js" defer></script>
 </head>
-<script src="./navigation.js" defer></script>
+
 <body>
 
-    <!-- Your header goes here -->
+    <!-- Navigation -->
     <header>
         <span>GProckstar</span>
 
@@ -27,70 +34,127 @@
             Menu
         </button>
 
-        <nav id="primary-nav" aria-label="Primary navigation">
-            <a href="index.html#work">WORK</a>
-            <a href="blog.html">WRITING</a>
-            <a href="index.html#about">ABOUT</a>
-            <a href="index.html#contact">CONTACT</a>
+        <nav
+            id="primary-nav"
+            aria-label="Primary navigation"
+        >
+            <a href="#work">WORK</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
         </nav>
     </header>
 
-    <!-- Your main content goes here -->
     <main>
+
+        <!-- Hero -->
         <section class="hero">
-            <h1>Turning ideas into <em>things that matter.</em></h1>
+            <h1>
+                Turning ideas into
+                <em>things that matter.</em>
+            </h1>
 
             <div class="hero-details">
-                <p>Independent software builder exploring technology, entrepreneurship, and meaningful problems.</p>
+                <p>
+                    Independent software builder exploring
+                    technology, entrepreneurship, and
+                    meaningful problems.
+                </p>
 
-                <p>CURRENTLY BUILDING KNOWLEDGE OS</p>
+                <p>
+                    CURRENTLY BUILDING KNOWLEDGE OS
+                </p>
             </div>
         </section>
 
-        <section id="work">
+        <!-- Selected Work -->
+        <section id="work" class="selected-work">
             <h2>Selected Work</h2>
 
-            <article class = "project">
+            <article class="project">
                 <div class="project-details">
-                    <img 
-                        src="images/Knowledge-OS.png" 
-                        alt="Knowledge OS interface showing a knowledge library and a question input"
-                        >
-                    <div>
-                        <p class="project-status">Status: Early development — local-first personal application.</p>
+
+                    <!-- Project screenshot -->
+                    <img
+                        src="./images/Knowledge-OS.png"
+                        alt="Knowledge OS application interface showing a knowledge library and question input"
+                        loading="lazy"
+                    >
+
+                    <!-- Project information -->
+                    <div class="project-content">
+
+                        <p class="project-status">
+                            LOCAL-FIRST / EARLY DEVELOPMENT
+                        </p>
+
                         <h3>Knowledge OS</h3>
-                        <p>A local-first, AI-assisted personal knowledge management application.</p>
+
+                        <p class="project-problem">
+                            Saving knowledge is easy.
+                            Finding and applying it when
+                            a real problem appears is harder.
+                        </p>
+
+                        <p class="project-solution">
+                            Knowledge OS is an experimental
+                            application that searches personal
+                            Markdown notes for potentially
+                            relevant information and uses
+                            local AI to help evaluate its
+                            usefulness.
+                        </p>
+
+                        <a
+                            class="project-link"
+                            href="./projects/knowledge-os.html"
+                        >
+                            Explore the case study
+                        </a>
+
                     </div>
-                    <a href="projects/knowledge-os.html">
-                        Explore Knowledge OS
-                    </a>
-                    
                 </div>
             </article>
         </section>
-        <section>
-            <a href="blog.html">
-                        Visit my blog
-                    </a>
-        </section>
+
+        <!-- About -->
         <section id="about" class="about">
             <h2>About Me</h2>
 
             <div class="about-copy">
-                <p>I'm a software builder interested in turning meaningful ideas into useful products.</p>
-                <p>My journey combines software engineering, continuous experimentation, and a growing interest in entrepreneurship.</p>
+                <p>
+                    I'm a software builder interested
+                    in turning meaningful ideas into
+                    useful products.
+                </p>
+
+                <p>
+                    My journey combines software
+                    engineering, continuous
+                    experimentation, and a growing
+                    interest in entrepreneurship.
+                </p>
             </div>
         </section>
+
     </main>
+
+    <!-- Contact -->
     <footer id="contact">
         <div class="contact-inner">
+
             <h2>Let's build something</h2>
 
-            <p>Interested in software, ideas, or collaboration? I'd love to connect</p>
+            <p>
+                Interested in software, ideas, or
+                collaboration? I'd love to connect.
+            </p>
 
-            <a href="mailto:haonguyenhuu6@gmail.com">Email me</a>          
+            <a href="mailto:haonguyenhuu6@gmail.com">
+                Email me
+            </a>
+
         </div>
-
     </footer>
+
 </body>
 </html>

@@ -64,6 +64,21 @@ header nav a:focus-visible {
 
 .menu-toggle {
     display: none;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #655F59;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background-color: #DDD5CA;
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
 }
 
 
@@ -401,6 +416,65 @@ h1 em {
 
 
 /* ========================================
+   HOMEPAGE PROJECT PRESENTATION
+======================================== */
+
+.selected-work {
+    padding-block: 32px 48px;
+}
+
+.selected-work > h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+.project-details {
+    align-items: start;
+}
+
+.project-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.project-content h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-block: 16px 24px;
+}
+
+.project-status {
+    margin-top: 0;
+    color: #655F59;
+}
+
+.project-problem {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.45;
+    color: #2D2926;
+    margin-top: 0;
+}
+
+.project-solution {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 480px;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+}
+
+
+/* ========================================
    13. RESPONSIVE STYLES
 
    Keep mobile overrides AFTER desktop
@@ -474,5 +548,13 @@ h1 em {
 
     .case-study-end {
         padding: 24px;
+    }
+
+    .about {
+    margin-top: 32px;
+    }
+
+    #contact {
+    margin-top: 48px;
     }
 }
