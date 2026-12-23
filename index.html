@@ -1,144 +1,242 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>GProckstar | Software Builder</title>
+    <meta name="description" content="GProckstar builds backends and full-stack apps with Java, Spring Boot, PostgreSQL and React, designed to keep working when parts of them fail.">
+    <meta property="og:title" content="GProckstar | Software Builder">
+    <meta property="og:description" content="GProckstar builds backends and full-stack apps with Java, Spring Boot, PostgreSQL and React, designed to keep working when parts of them fail.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
 
-    <meta
-        name="description"
-        content="Explore the projects, experiments, and ideas of GProckstar, an independent software builder."
-    >
-
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
     <script src="./navigation.js" defer></script>
+    <script src="./notes.js" defer></script>
 </head>
 
 <body>
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Navigation -->
-    <header>
-        <span>GProckstar</span>
+    <header class="site-header band">
+        <a class="site-name" href="./index.html">GProckstar</a>
 
         <button
             type="button"
-            class="menu-toggle"
+            class="menu-toggle button"
             aria-controls="primary-nav"
             aria-expanded="false"
         >
             Menu
         </button>
 
-        <nav
-            id="primary-nav"
-            aria-label="Primary navigation"
-        >
-            <a href="#work">WORK</a>
-            <a href="#about">ABOUT</a>
-            <a href="#contact">CONTACT</a>
+        <nav id="primary-nav" aria-label="Primary navigation">
+            <a href="#work">Work</a>
+            <a href="./blog.html">Writing</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
-    <main>
+    <main id="main">
 
         <!-- Hero -->
-        <section class="hero">
-            <h1>
-                Turning ideas into
-                <em>things that matter.</em>
-            </h1>
+        <section class="hero band">
+            <div class="hero-text">
+                <h1>I build software that keeps working when parts of it fail.</h1>
 
-            <div class="hero-details">
-                <p>
-                    Independent software builder exploring
-                    technology, entrepreneurship, and
-                    meaningful problems.
-                </p>
+                <div>
+                    <p>
+                        I'm a software builder working with Java,
+                        Spring Boot, PostgreSQL and React.
+                    </p>
 
-                <p>
-                    CURRENTLY BUILDING KNOWLEDGE OS
-                </p>
+                    <p>
+                        Currently building Knowledge, a private
+                        library for ideas with AI that runs on
+                        your own computer.
+                    </p>
+                </div>
             </div>
+
+            <!-- Drawn by notes.js -->
+            <figure class="note-figure">
+                <svg
+                    id="note-field"
+                    viewBox="0 0 1200 324"
+                    role="img"
+                    aria-label="A field of 360 small notes. One is highlighted and linked to three others."
+                ></svg>
+
+                <figcaption>
+                    Point at a note to link it to others, as ideas
+                    are linked in Knowledge. The links here are
+                    illustrative.
+                </figcaption>
+            </figure>
         </section>
 
         <!-- Selected Work -->
-        <section id="work" class="selected-work">
-            <h2>Selected Work</h2>
+        <section id="work" class="selected-work band">
+            <h2>Selected work</h2>
 
             <article class="project">
-                <div class="project-details">
+                <img
+                    class="screenshot"
+                    src="./images/knowledge-map.webp"
+                    width="2040"
+                    height="1275"
+                    alt="The map in Knowledge: principles grouped by category, with one selected and dotted lines to two suggested connections"
+                    loading="lazy"
+                >
 
-                    <!-- Project screenshot -->
-                    <img
-                        src="./images/Knowledge-OS.png"
-                        alt="Knowledge OS application interface showing a knowledge library and question input"
-                        loading="lazy"
-                    >
+                <div>
+                    <h3>Knowledge</h3>
 
-                    <!-- Project information -->
-                    <div class="project-content">
+                    <p class="project-status">
+                        Full-stack app, in development
+                    </p>
 
-                        <p class="project-status">
-                            LOCAL-FIRST / EARLY DEVELOPMENT
-                        </p>
+                    <p class="project-problem">
+                        The same idea turns up in ten books, and
+                        most note apps store it ten times.
+                    </p>
 
-                        <h3>Knowledge OS</h3>
+                    <p class="project-solution">
+                        Knowledge stores each idea once, with
+                        everyone's way of saying it underneath.
+                        Local AI models suggest connections, read
+                        whole books and answer questions from your
+                        own library.
+                    </p>
 
-                        <p class="project-problem">
-                            Saving knowledge is easy.
-                            Finding and applying it when
-                            a real problem appears is harder.
-                        </p>
+                    <p class="project-stack">
+                        Spring Boot 4, PostgreSQL 18, React 19,
+                        TypeScript, Ollama
+                    </p>
 
-                        <p class="project-solution">
-                            Knowledge OS is an experimental
-                            application that searches personal
-                            Markdown notes for potentially
-                            relevant information and uses
-                            local AI to help evaluate its
-                            usefulness.
-                        </p>
-
+                    <div class="actions">
                         <a
-                            class="project-link"
-                            href="./projects/knowledge-os.html"
+                            class="button button-solid"
+                            href="./projects/knowledge.html"
                         >
-                            Explore the case study
+                            Read the case study
                         </a>
 
+                        <a
+                            class="button"
+                            href="https://github.com/hhaaon/My-knowledge-app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View code
+                        </a>
                     </div>
                 </div>
             </article>
+
+            <!-- Smaller projects -->
+            <div class="project-list">
+                <article>
+                    <h3>Blog API</h3>
+
+                    <div>
+                        <p>The backend behind this site's <a href="./blog.html">Writing page</a>. If its Redis cache fails, reads fall back to PostgreSQL. Only the author or an admin can edit a post, and simultaneous edits cannot silently overwrite each other.</p>
+                        <p class="project-stack">Java 21, Spring Boot 4, PostgreSQL, Redis, Flyway</p>
+                    </div>
+
+                    <a
+                        href="https://github.com/hhaaon/blog-api"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Code<span class="visually-hidden"> for Blog API</span>
+                    </a>
+                </article>
+
+                <article>
+                    <h3>URL Shortener</h3>
+
+                    <div>
+                        <p>Redirects survive a Redis outage, but creating links stops, because a broken rate limiter should not let everyone in. The limiter is a token bucket that runs as one atomic Lua script.</p>
+                        <p class="project-stack">Java 21, JDBC, PostgreSQL, Redis</p>
+                    </div>
+
+                    <a
+                        href="https://github.com/hhaaon/URL-Shortener"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Code<span class="visually-hidden"> for URL Shortener</span>
+                    </a>
+                </article>
+
+                <article>
+                    <h3>Authentication Service</h3>
+
+                    <div>
+                        <p>Login built without Spring Security, so every step can be read: Argon2id password hashing, server-side sessions with idle and absolute expiry, and CSRF protection.</p>
+                        <p class="project-stack">Java 21, JDBC, PostgreSQL</p>
+                    </div>
+
+                    <a
+                        href="https://github.com/hhaaon/Authentication-Service"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Code<span class="visually-hidden"> for Authentication Service</span>
+                    </a>
+                </article>
+
+                <article>
+                    <h3>Knowledge OS</h3>
+
+                    <div>
+                        <p>
+                            An earlier experiment that searches Markdown
+                            notes by meaning. It taught me that a relevant
+                            passage is not always a useful one.
+                        </p>
+                        <p class="project-stack">Python, Streamlit, Ollama</p>
+                    </div>
+
+                    <a href="./projects/knowledge-os.html">
+                        Case study<span class="visually-hidden"> for Knowledge OS</span>
+                    </a>
+                </article>
+            </div>
         </section>
 
         <!-- About -->
-        <section id="about" class="about">
-            <h2>About Me</h2>
+        <section id="about" class="split band">
+            <h2>About me</h2>
 
-            <div class="about-copy">
-                <p class="about-intro">
-                    I'm a software builder interested in turning
-                    meaningful ideas into useful products.
+            <div class="split-body">
+                <p class="lead">
+                    I like the part of software most demos skip:
+                    what happens when the cache is down, the phone
+                    is offline or the AI is wrong.
                 </p>
 
                 <p>
-                    My work spans Java and Spring Boot backend
-                    development, web applications, and experiments
-                    with local AI. I enjoy understanding problems,
-                    building working solutions, and improving them
-                    through testing and feedback.
+                    Most of my work is backend development in Java
+                    and Spring Boot. I test against real PostgreSQL
+                    and Redis instead of stand-ins, because a fake
+                    database can't show that a constraint or a
+                    transaction really works.
                 </p>
 
                 <p>
-                    I'm currently building Knowledge OS, a personal
-                    project exploring how technology can help us
-                    rediscover knowledge, discover useful connections,
-                    and apply what we've learned.
+                    I learn by building the pieces a framework
+                    usually hides. I have written sessions, CSRF checks
+                    and a rate limiter by hand to understand what
+                    each one protects against.
                 </p>
 
                 <p>
@@ -151,45 +249,36 @@
 
     </main>
 
-    
-<!-- Contact -->
-    <footer id="contact">
-        <div class="contact-inner">
+    <!-- Contact -->
+    <footer id="contact" class="contact band">
+        <h2>Let's build something meaningful.</h2>
 
-            <p class="contact-label">
-                HAVE SOMETHING IN MIND?
-            </p>
+        <p class="contact-description">
+            Have feedback on my projects, an interesting
+            software problem, or an idea worth discussing?
+            I'd love to hear from you.
+        </p>
 
-            <h2>Let's build something meaningful.</h2>
+        <div class="actions">
+            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
+                Get in touch
+            </a>
 
-            <p class="contact-description">
-                Have feedback on my projects, an interesting
-                software problem, or an idea worth discussing?
-                I'd love to hear from you.
-            </p>
+            <a
+                class="button"
+                href="https://github.com/hhaaon"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+        </div>
 
-            <div class="contact-links">
-                <a href="mailto:haonguyenhuu6@gmail.com">
-                    Get in touch
-                </a>
-
-                <a
-                    href="https://github.com/hhaaon"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-            </div>
-
-            <div class="contact-bottom">
-                <span>GProckstar</span>
-                <span>Software Builder</span>
-            </div>
-
+        <div class="contact-bottom">
+            <span>GProckstar</span>
+            <span>Software Builder</span>
         </div>
     </footer>
-
 
 </body>
 </html>

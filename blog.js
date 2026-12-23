@@ -1,6 +1,9 @@
 async function loadPosts() {
     try {
-        const response = await fetch("http://localhost:8080/posts");
+        const response = await fetchFromApi(
+            API_URL,
+            document.getElementById("posts"),
+        );
     
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -21,7 +24,7 @@ async function loadPosts() {
 
         const postContainer = document.getElementById("posts");
 
-        postContainer.textContent = "Could not load articles.";
+        postContainer.textContent = "Articles could not be loaded. Please try again later.";
         console.error("Failed to load posts:", error);
     }
 
@@ -38,7 +41,9 @@ function renderPosts(posts) {
         const preview = document.createElement("p");
         const link = document.createElement("a");
 
-        preview.textContent = post.content.slice(0, 150);
+        preview.textContent = post.content.length > 150
+            ? `${post.content.slice(0, 150).trimEnd()}…`
+            : post.content;
 
         link.href = `./blog-post.html?id=${post.id}`;
         link.textContent = post.title;
@@ -50,7 +55,5 @@ function renderPosts(posts) {
         container.append(article);
     }
 }
-
-console.log("blog.js loaded");
 
 loadPosts();

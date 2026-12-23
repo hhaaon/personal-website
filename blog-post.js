@@ -1,5 +1,3 @@
-const API_URL = "http://localhost:8080/posts"
-
 async function loadPost() {
     
     const params = new URLSearchParams(window.location.search);
@@ -13,10 +11,13 @@ async function loadPost() {
     }
 
     try {
-        const response = await fetch(`${API_URL}/${id}`);
+        const response = await fetchFromApi(
+            `${API_URL}/${id}`,
+            postContainer,
+        );
 
         if (response.status === 404) {
-            postContainer.textContent = "Article not found";
+            postContainer.textContent = "Article not found.";
             return
         }
 
@@ -27,8 +28,8 @@ async function loadPost() {
         const post = await response.json();
         renderPost(post)
     } catch (error) {
-        postContainer.textContent = "Could not load articles.";
-        console.error("Failed to load posts:", error);
+        postContainer.textContent = "This article could not be loaded. Please try again later.";
+        console.error("Failed to load post:", error);
     }
     
 }
@@ -38,6 +39,7 @@ function renderPost(post) {
 
     const title = document.createElement("h1");
     title.textContent = post.title;
+    document.title = `${post.title} | GProckstar`;
 
     const content = document.createElement("p");
     content.textContent = post.content;

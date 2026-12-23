@@ -17,3 +17,14 @@ for (const link of navLinks) {
         menuButton.setAttribute("aria-expanded", "false");
     });
 }
+
+// Close menu with the Escape key
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !navigation.classList.contains("is-open")) {
+        return;
+    }
+
+    navigation.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.focus();
+});
