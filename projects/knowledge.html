@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Knowledge | GProckstar</title>
+    <meta name="description" content="How I built Knowledge, a private library that stores each idea once, with Spring Boot, PostgreSQL, React and AI models that run locally.">
+    <meta property="og:title" content="Knowledge | GProckstar">
+    <meta property="og:description" content="How I built Knowledge, a private library that stores each idea once, with Spring Boot, PostgreSQL, React and AI models that run locally.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../navigation.js" defer></script>
+    <script src="../project.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <header class="site-header band">
+        <a class="site-name" href="../index.html">GProckstar</a>
+
+        <button
+            type="button"
+            class="menu-toggle button"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+        >
+            Menu
+        </button>
+
+        <nav id="primary-nav" aria-label="Primary navigation">
+            <a href="../index.html#work">Work</a>
+            <a href="../blog.html">Writing</a>
+            <a href="../index.html#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- Project introduction -->
+        <section class="case-study-hero page-intro band">
+            <p class="case-study-label">
+                Full-stack app, in development
+            </p>
+
+            <h1>Knowledge</h1>
+
+            <p class="case-study-intro">
+                A private library that stores each idea once, with
+                everyone's way of saying it underneath. It runs on
+                your own computer, and so does its AI.
+            </p>
+
+            <div class="actions">
+                <a
+                    class="button button-solid"
+                    href="https://github.com/hhaaon/My-knowledge-app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View code on GitHub
+                </a>
+
+                <button type="button" class="button" id="copy-project-link">
+                    Copy project link
+                </button>
+            </div>
+        </section>
+
+        <!-- Project screenshot -->
+        <figure class="case-study-preview band">
+            <img
+                class="screenshot"
+                src="../images/knowledge-map.webp"
+                width="2040"
+                height="1275"
+                alt="The map in Knowledge: principles grouped by category, with one selected and dotted lines to two suggested connections"
+            >
+
+            <figcaption>
+                The map of ideas. Dotted lines are connections the
+                local model suggests. Screenshots show sample data.
+            </figcaption>
+        </figure>
+
+        <section class="case-study-section split band">
+            <div>
+                <p class="case-study-label">The problem</p>
+                <h2>One idea ends up as ten notes.</h2>
+            </div>
+
+            <div class="split-body">
+                <p>The same idea turns up in books, videos and podcasts, worded differently each time. In most note apps, that becomes ten separate notes.</p>
+                <p>In Knowledge it becomes one <em>principle</em> that grows richer with every new quote and source.</p>
+
+            </div>
+        </section>
+
+        <section class="case-study-section split band">
+            <div>
+                <p class="case-study-label">What it does</p>
+                <h2>From a passing thought to an answer.</h2>
+            </div>
+
+            <div class="split-body">
+                <div class="feature-grid">
+                    <article class="feature-item">
+                        <h3>Quick capture</h3>
+                        <p>Save a thought in seconds and sort it later. On the iPhone this also works offline.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <h3>One idea, many voices</h3>
+                        <p>Browse by category, tag or person, and see how different people put the same idea.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <h3>Whole books</h3>
+                        <p>Give it a PDF, EPUB, Word or text file. It lists the principles it finds, each with the exact passage.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <h3>Advice from your library</h3>
+                        <p>Ask a question and get an answer built on your own principles, with links to the ones it used.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <h3>A map of ideas</h3>
+                        <p>See how principles connect, and approve or reject the links a local model suggests.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <h3>Separate accounts</h3>
+                        <p>Invite family and friends, each with a private library of their own.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <figure class="case-figure band">
+            <img
+                class="screenshot"
+                src="../images/knowledge-ask.webp"
+                width="1360"
+                height="1000"
+                alt="An answer in Knowledge about quitting a job to open a cafe, with numbered links to three principles"
+                loading="lazy"
+            >
+
+            <figcaption>An answer names the principles it is built on, so you can check it.</figcaption>
+        </figure>
+
+        <section class="case-study-section split band">
+            <div>
+                <p class="case-study-label">Engineering decisions</p>
+                <h2>Assume every part will fail or be wrong.</h2>
+            </div>
+
+            <div class="split-body">
+                <h3>The database keeps accounts apart</h3>
+                <p>Forgetting one account filter in one query could show someone another person's notes. So the rule lives in PostgreSQL, as row-level security on every library table. A query that forgets the account finds nothing. The app also refuses to start with a database role that could bypass the rule.</p>
+
+                <h3>The AI has to show its evidence</h3>
+                <p>When a model finds a principle in a book, it must copy the passage it came from. Code then looks for that passage in the text, and drops the principle if it is not there. Key points about people are checked the same way.</p>
+
+                <h3>A small model gets asked twice</h3>
+                <p>Asked for related ideas, a small local model pads its list with far-fetched ones. Shown its own suggestions again as pairs, it recognises most of the bad ones. So one request proposes and a second one judges.</p>
+
+                <h3>A captured idea is not lost</h3>
+                <p>Each capture is stored on the device first and removed only when the server confirms it. Every capture has its own ID, so sending it twice is harmless.</p>
+
+                <h3>AI stays optional</h3>
+                <p>Without the models, you can still capture, file, browse and connect ideas by hand. AI suggestions are never saved to your ideas or connections without your approval.</p>
+            </div>
+        </section>
+
+        <section class="case-study-section split band">
+            <div>
+                <p class="case-study-label">Technology</p>
+                <h2>One API, one web app, local models.</h2>
+            </div>
+
+            <div class="split-body">
+                <h3>Backend</h3>
+                <ul class="technology-list">
+                    <li>Java 21</li>
+                    <li>Spring Boot 4</li>
+                    <li>PostgreSQL 18</li>
+                    <li>Flyway</li>
+                </ul>
+
+                <h3>Frontend</h3>
+                <ul class="technology-list">
+                    <li>React 19</li>
+                    <li>TypeScript</li>
+                    <li>Vite</li>
+                    <li>TanStack Query</li>
+                    <li>D3</li>
+                </ul>
+
+                <h3>Local AI</h3>
+                <ul class="technology-list">
+                    <li>Ollama</li>
+                    <li>Gemma 4 E4B</li>
+                    <li>BGE-M3</li>
+                    <li>FLUX.2 klein</li>
+                </ul>
+
+                <p>
+                    GitHub Actions runs the backend tests against a
+                    real PostgreSQL database on every push to main,
+                    and lints and builds the frontend.
+                </p>
+            </div>
+        </section>
+
+        <section class="case-study-section split band">
+            <div>
+                <p class="case-study-label">Limits and next steps</p>
+                <h2>Made for people you know.</h2>
+            </div>
+
+            <div class="split-body">
+                <ul class="limitations-list">
+                    <li>
+                        It is built for private use over a private
+                        connection, not for the open internet.
+                    </li>
+                    <li>
+                        The setup scripts are for Windows only.
+                    </li>
+                    <li>
+                        The models are small and make mistakes, so
+                        answers still need checking.
+                    </li>
+                    <li>
+                        Next: suggest matching principles by meaning,
+                        merge duplicates, and import notes from Obsidian.
+                    </li>
+                </ul>
+
+                <a
+                    href="https://github.com/hhaaon/My-knowledge-app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Explore the code on GitHub
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Contact -->
+    <footer id="contact" class="contact band">
+        <h2>Let's build something meaningful.</h2>
+
+        <p class="contact-description">
+            Have feedback on my projects, an interesting
+            software problem, or an idea worth discussing?
+            I'd love to hear from you.
+        </p>
+
+        <div class="actions">
+            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
+                Get in touch
+            </a>
+
+            <a
+                class="button"
+                href="https://github.com/hhaaon"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+        </div>
+
+        <div class="contact-bottom">
+            <span>GProckstar</span>
+            <span>Software Builder</span>
+        </div>
+    </footer>
+
+</body>
+</html>

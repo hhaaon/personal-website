@@ -11,5 +11,9 @@ copyButton.addEventListener("click", async () => {
         copyButton.textContent = "Copy failed";
     } finally {
         copyButton.disabled = false;
+
+        setTimeout(() => {
+            copyButton.textContent = "Copy project link";
+        }, 2000);
     }
 });

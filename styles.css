@@ -1,631 +1,731 @@
+/* ========================================
+   1. FONTS AND DESIGN TOKENS
+
+   Neutral greys with one blue accent.
+   Each token holds its light
+   and dark value: light-dark(light, dark).
+======================================== */
+
+@font-face {
+    font-family: "Familjen Grotesk";
+    src: url("./fonts/familjen-grotesk-vietnamese.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169,
+        U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309,
+        U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+    font-family: "Familjen Grotesk";
+    src: url("./fonts/familjen-grotesk-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    color-scheme: light dark;
+
+    --page: light-dark(#ffffff, #0d0f12);
+    --ink: light-dark(#14171c, #eceef1);
+    --muted: light-dark(#565d68, #a3abb7);
+    --rule: light-dark(#dcdfe4, #2b3038);
+    --accent: light-dark(#1a4fe0, #86a8ff);
+
+    --hero: light-dark(#f0f1f3, #171a1f);
+    --note: light-dark(#d6d9de, #2c313a);
+    --note-line: light-dark(#f0f1f3, #171a1f);
+    --note-linked: light-dark(#14171c, #eceef1);
+
+    --deep: light-dark(#14171c, #1f2329);
+    --on-deep: #ffffff;
+    --on-deep-muted: #b4bbc6;
+
+    --contact: light-dark(#1a4fe0, #1a43b8);
+    --on-contact: #ffffff;
+
+    --gutter: max(5vw, 20px);
+    --content: 1240px;
+    --band-space: clamp(56px, 8vw, 112px);
+}
+
 
 /* ========================================
-   1. GLOBAL STYLES
+   2. GLOBAL STYLES
 ======================================== */
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+html {
+    scroll-padding-top: 24px;
+}
 
 body {
     margin: 0;
-    background-color: #EAE4DA;
-    color: #2D2926;
-    font-family: Arial, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    font: 1.0625rem/1.6 "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+    overflow-x: clip;
 }
 
-main {
-    padding: 48px 24px;
-    max-width: 1100px;
-    margin-inline: auto;
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 6.6vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+}
+
+h3 {
+    font-size: 1.3rem;
+    line-height: 1.2;
 }
 
 p {
-    color: #655F59;
+    max-width: 65ch;
+    text-wrap: pretty;
 }
 
-main a {
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
     color: inherit;
-    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 }
 
-main a:focus-visible {
-    outline: 2px solid currentColor;
+a:hover {
+    text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid currentColor;
     outline-offset: 4px;
+}
+
+/* Full-width colour field with centred content */
+.band {
+    padding-inline: max(var(--gutter), (100% - var(--content)) / 2);
+    padding-block: var(--band-space);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 22px;
+    border: 2px solid currentColor;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.button-solid {
+    border-color: var(--button, var(--ink));
+    background: var(--button, var(--ink));
+    color: var(--button-text, var(--page));
+}
+
+.button-solid:hover {
+    background: color-mix(in srgb, var(--button, var(--ink)) 86%, var(--button-text, var(--page)));
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: var(--page);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
 }
 
 
 /* ========================================
-   2. HEADER AND NAVIGATION
+   3. HEADER AND NAVIGATION
 ======================================== */
 
-header {
+.site-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 24px;
+    padding-block: 16px;
+    background: var(--hero);
 }
 
-header nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-header nav a {
-    color: inherit;
+.site-name {
+    padding-block: 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-decoration: none;
 }
 
-header nav a:hover {
-    text-decoration: underline;
+.site-header nav {
+    display: flex;
+    gap: 32px;
 }
 
-header nav a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+.site-header nav a {
+    padding-block: 9px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
 }
 
 .menu-toggle {
     display: none;
-    font: inherit;
-    color: inherit;
-    background: transparent;
-    border: 1px solid #655F59;
-    padding: 10px 16px;
-    cursor: pointer;
-}
-
-.menu-toggle:hover {
-    background-color: #DDD5CA;
-}
-
-.menu-toggle:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+    min-height: 44px;
+    padding-block: 6px;
 }
 
 
 /* ========================================
-   3. HOMEPAGE HERO
+   4. HOMEPAGE HERO
 ======================================== */
 
 .hero {
-    padding-block: 40px 96px;
-    max-width: 1000px;
+    padding-block: clamp(28px, 4vw, 56px) clamp(32px, 4vw, 56px);
+    background: var(--hero);
 }
 
-h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.5rem, 6vw, 5.5rem);
-    line-height: 1.1;
-}
-
-h1 em {
-    display: block;
-    font-weight: 400;
-}
-
-.hero-details {
+.hero-text {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-
-    border-top: 1px solid #C8BFB3;
-    padding-top: 24px;
-    margin-top: 48px;
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
+    gap: 24px 48px;
 }
 
-
-/* ========================================
-   4. HOMEPAGE PROJECT SHOWCASE
-======================================== */
-
-.project-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+.hero-text p {
+    font-size: 1.2rem;
+    line-height: 1.45;
 }
 
-.project-details img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-.project h3 {
-    font-family: Georgia, "Times New Roman", serif;
-}
-
-.project-status {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-
-
-/* ========================================
-   5. ABOUT SECTION
-======================================== */
-
-.about {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 48px;
-
-    border-top: 1px solid #C8BFB3;
-    margin-top: 80px;
-    padding-top: 32px;
-}
-
-
-/* ========================================
-   6. CONTACT FOOTER
-======================================== */
-
-#contact {
-    background-color: #2D2926;
-    color: #EAE4DA;
-    padding: 48px 32px;
-    margin-top: 96px;
-}
-
-#contact h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-#contact p {
-    color: #C8BFB3;
-}
-
-#contact a {
-    color: #EAE4DA;
-}
-
-.contact-inner {
-    max-width: 1100px;
-    margin-inline: auto;
-}
-
-
-/* ========================================
-   7. PROJECT DETAIL PAGE
-======================================== */
-
-.project-page h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.project-page > header {
-    max-width: 900px;
-    margin-inline: auto;
-}
-
-.project-page header a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.project-page header a:hover {
-    text-decoration: underline;
-}
-
-.project-page header a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-}
-
-
-/* ========================================
-   8. BLOG ARTICLE
-======================================== */
-
-#post p {
-    white-space: pre-wrap;
-}
-
-
-/* ========================================
-   9. KNOWLEDGE OS CASE STUDY
-======================================== */
-
-.case-study {
-    max-width: 900px;
-}
-
-/* Introduction */
-
-.case-study-hero {
-    padding-block: 48px 64px;
-}
-
-.case-study-label {
-    font-size: 0.75rem;
+.hero-text p + p {
+    margin-top: 12px;
+    font-size: 1.0625rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #655F59;
 }
 
-.case-study h1 {
-    margin-block: 24px;
+.note-figure {
+    margin-top: clamp(28px, 4vw, 52px);
 }
 
-.case-study-intro {
-    max-width: 700px;
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    line-height: 1.5;
-}
-
-/* Project links and buttons */
-
-.case-study-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px;
-    margin-top: 32px;
-}
-
-.case-study a {
-    color: inherit;
-    text-underline-offset: 0.2em;
-}
-
-.case-study a:focus-visible,
-.case-study button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-}
-
-.case-study button {
-    font: inherit;
-    color: inherit;
-    background: transparent;
-    border: 1px solid #655F59;
-    padding: 12px 18px;
-    cursor: pointer;
-}
-
-.case-study button:hover {
-    background: #DDD5CA;
-}
-
-/* Screenshot */
-
-.case-study-preview {
-    margin: 0 0 80px;
-}
-
-.case-study-preview img {
+.note-figure svg {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid #C8BFB3;
-    box-sizing: border-box;
+    overflow: visible;
 }
 
-.case-study-preview figcaption {
-    margin-top: 12px;
-    font-size: 0.875rem;
-    color: #655F59;
+.note-figure figcaption {
+    margin-top: 20px;
+    font-size: 0.9375rem;
 }
 
-/* Content sections */
-
-.case-study-section {
-    border-top: 1px solid #C8BFB3;
-    padding-block: 48px 72px;
+.note .page {
+    fill: var(--note);
 }
 
-.case-study-section h2,
-.case-study-end h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    line-height: 1.2;
-    font-weight: 400;
-    max-width: 750px;
+.note .lines {
+    fill: none;
+    stroke: var(--note-line);
+    stroke-width: 1.5;
 }
 
-.case-study-section h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.35rem;
+.link {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
 }
 
-.case-study-section > p:not(.case-study-label) {
-    max-width: 720px;
-    font-size: 1.05rem;
-    line-height: 1.75;
+.is-linked .page {
+    fill: var(--note-linked);
 }
 
-
-/* ========================================
-   10. FEATURE GRID
-======================================== */
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 32px;
+.is-linked .lines {
+    stroke: var(--hero);
 }
 
-.feature-item {
-    border: 1px solid #C8BFB3;
-    padding: 24px;
+.is-selected .page {
+    fill: var(--accent);
 }
 
-.feature-item h3 {
-    margin-top: 0;
-}
-
-.feature-item p {
-    line-height: 1.65;
-    margin-bottom: 0;
+.is-selected .lines {
+    stroke: light-dark(#ffffff, #14171c);
 }
 
 
 /* ========================================
-   11. TECHNOLOGY AND LIMITATIONS
-======================================== */
-
-.technology-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-    margin-block: 24px 32px;
-}
-
-.technology-list li {
-    padding: 8px 12px;
-    border: 1px solid #C8BFB3;
-    font-size: 0.875rem;
-}
-
-.limitations-list {
-    padding-left: 24px;
-    color: #655F59;
-    line-height: 1.75;
-}
-
-.limitations-list li {
-    margin-bottom: 12px;
-}
-
-
-/* ========================================
-   12. CASE STUDY FINAL SECTION
-======================================== */
-
-.case-study-end {
-    background: #2D2926;
-    color: #EAE4DA;
-    padding: 40px;
-    margin-block: 24px 64px;
-}
-
-.case-study-end p {
-    color: #C8BFB3;
-    line-height: 1.7;
-}
-
-.case-study-end a {
-    display: inline-block;
-    margin-top: 16px;
-    color: #EAE4DA;
-}
-
-
-/* ========================================
-   HOMEPAGE PROJECT PRESENTATION
+   5. SELECTED WORK
 ======================================== */
 
 .selected-work {
-    padding-block: 32px 48px;
+    background: var(--deep);
+    color: var(--on-deep);
+    --button: var(--on-deep);
+    --button-text: #14171c;
 }
 
-.selected-work > h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 400;
-    margin-bottom: 40px;
+.project {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+    margin-top: clamp(28px, 4vw, 48px);
 }
 
-.project-details {
-    align-items: start;
+.screenshot {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
 }
 
-.project-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.project-content h3 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 400;
-    line-height: 1.2;
-    margin-block: 16px 24px;
+.project h3 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
 }
 
 .project-status {
-    margin-top: 0;
-    color: #655F59;
+    margin-top: 8px;
+    color: var(--on-deep-muted);
 }
 
 .project-problem {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.25rem, 2vw, 1.6rem);
-    line-height: 1.45;
-    color: #2D2926;
-    margin-top: 0;
+    margin-top: 24px;
+    font-size: 1.25rem;
+    line-height: 1.4;
 }
 
 .project-solution {
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 480px;
+    margin-top: 16px;
+    color: var(--on-deep-muted);
 }
 
-.project-link {
-    display: inline-block;
-    margin-top: 24px;
+
+.project-stack {
+    margin-top: 16px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.project-list {
+    margin-top: clamp(48px, 6vw, 88px);
+}
+
+.project-list article {
+    display: grid;
+    grid-template-columns: 1fr 2fr 6rem;
+    gap: 12px clamp(24px, 4vw, 64px);
+    padding-block: 28px;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.project-list h3 {
+    font-size: 1.4rem;
+}
+
+.project-list p {
+    color: var(--on-deep-muted);
+}
+
+.project-list .project-stack {
+    margin-top: 10px;
+    color: var(--on-deep);
+}
+
+.project-list article > a {
+    justify-self: end;
+    align-self: start;
     font-weight: 600;
-    text-underline-offset: 0.25em;
 }
 
 
 /* ========================================
-   ABOUT ME ENHANCEMENTS
+   6. TWO-COLUMN SECTIONS
+
+   Heading on the left, text on the right.
+   Used by About and the case study.
 ======================================== */
 
-.about-copy {
-    max-width: 700px;
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 24px clamp(32px, 6vw, 96px);
 }
 
-.about-copy p {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-top: 0;
-    margin-bottom: 24px;
+.split-body > * + * {
+    margin-top: 20px;
 }
 
-.about-copy .about-intro {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-    line-height: 1.45;
-    color: #2D2926;
+.lead {
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    line-height: 1.35;
 }
 
 
 /* ========================================
-   CONTACT ENHANCEMENTS
+   7. CONTACT FOOTER
 ======================================== */
 
-.contact-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+.contact {
+    background: var(--contact);
+    color: var(--on-contact);
+    --button: #ffffff;
+    --button-text: #1a43b8;
+}
+
+.contact h2 {
+    max-width: 14ch;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1;
 }
 
 .contact-description {
-    max-width: 600px;
-    font-size: 1.1rem;
-    line-height: 1.7;
-}
-
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 32px;
-    margin-top: 32px;
-}
-
-.contact-links a {
-    font-weight: 600;
-    text-underline-offset: 0.3em;
-}
-
-.contact-links a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+    max-width: 52ch;
+    margin-top: 24px;
+    font-size: 1.2rem;
+    line-height: 1.45;
 }
 
 .contact-bottom {
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 16px;
-    border-top: 1px solid #655F59;
-    padding-top: 24px;
-    margin-top: 80px;
-    font-size: 0.875rem;
-    color: #C8BFB3;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: clamp(56px, 8vw, 96px);
 }
 
 
 /* ========================================
-   13. RESPONSIVE STYLES
+   8. WRITING
+======================================== */
+
+.page-intro {
+    padding-block: clamp(36px, 6vw, 80px);
+    background: var(--hero);
+}
+
+.page-intro p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+.page-intro p + p {
+    margin-top: 8px;
+    font-size: 1.0625rem;
+}
+
+.writing {
+    min-height: 280px;
+}
+
+#posts article {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 12px clamp(32px, 6vw, 96px);
+    padding-block: 32px;
+    border-top: 1px solid var(--rule);
+}
+
+#posts article:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+#posts h2 {
+    font-size: 1.6rem;
+}
+
+#posts h2 a {
+    text-decoration: none;
+}
+
+#posts h2 a:hover {
+    text-decoration: underline;
+}
+
+#posts article p {
+    color: var(--muted);
+}
+
+#post {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+#post h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.05;
+}
+
+#post h1 + p {
+    margin-top: 32px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.back-link {
+    display: block;
+    max-width: 720px;
+    margin: 0 auto 32px;
+}
+
+
+/* ========================================
+   9. CASE STUDY
+======================================== */
+
+/* The screenshot sits half on the hero colour, half on the page. */
+.case-study-hero {
+    padding-bottom: clamp(120px, 20vw, 280px);
+}
+
+.case-study-hero .case-study-label {
+    margin: 0 0 16px;
+    font-size: 1.0625rem;
+}
+
+.case-study-hero .case-study-intro {
+    max-width: 34em;
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    line-height: 1.4;
+}
+
+.case-study-preview {
+    margin-top: calc(-1 * clamp(88px, 16vw, 230px));
+    padding-block: 0;
+}
+
+.case-study-preview figcaption {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+.case-figure {
+    padding-top: 0;
+}
+
+.case-figure img {
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.case-figure figcaption {
+    max-width: 1000px;
+    margin: 12px auto 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+.case-figure + .case-study-section,
+.case-study-section + .case-study-section {
+    padding-top: 0;
+}
+
+.case-study-label {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.case-study-hero .case-study-label {
+    color: inherit;
+}
+
+.split-body > a {
+    display: inline-block;
+    font-weight: 600;
+}
+
+.split-body h3 {
+    margin-top: 36px;
+}
+
+.split-body > h3:first-child {
+    margin-top: 0;
+}
+
+.split-body > h3 + * {
+    margin-top: 10px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px clamp(24px, 4vw, 56px);
+}
+
+.split-body > * + .feature-grid {
+    margin-top: 36px;
+}
+
+.feature-item h3 {
+    margin: 0 0 8px;
+}
+
+.feature-item p {
+    color: var(--muted);
+}
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.technology-list li {
+    padding: 6px 14px;
+    border-radius: 6px;
+    background: var(--hero);
+    font-weight: 500;
+}
+
+.limitations-list {
+    max-width: 65ch;
+    padding-left: 1.2em;
+}
+
+.limitations-list li + li {
+    margin-top: 10px;
+}
+
+.limitations-list li::marker {
+    color: var(--accent);
+}
+
+
+/* ========================================
+   10. RESPONSIVE STYLES
 
    Keep mobile overrides AFTER desktop
    styles so they take precedence.
 ======================================== */
 
+@media (max-width: 800px) {
+    .hero-text,
+    .project,
+    .split,
+    .project-list article,
+    #posts article {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .project-list article > a {
+        justify-self: start;
+    }
+}
+
 @media (max-width: 640px) {
-
-    /* Homepage layouts */
-
-    .hero-details,
-    .project-details {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    .feature-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
+}
 
-    .hero {
-        padding-bottom: 48px;
-    }
-
-    .about {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    /* Mobile navigation */
-
+/* Without JavaScript the links simply stay visible. */
+@media (max-width: 640px) and (scripting: enabled) {
     .menu-toggle {
-        display: block;
+        display: inline-flex;
     }
 
-    header {
-        flex-wrap: wrap;
-        align-items: flex-start;
-    }
-
-    header nav {
+    .site-header nav {
         display: none;
         width: 100%;
+        padding-top: 12px;
     }
 
-    header nav.is-open {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+    .site-header nav.is-open {
+        display: grid;
+        gap: 0;
     }
 
-    /* Knowledge OS project page */
+    .site-header nav a {
+        font-size: 1.25rem;
+    }
+}
 
-    .case-study-hero {
-        padding-block: 24px 48px;
+
+/* ========================================
+   11. MOTION
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
     }
 
-    .case-study-preview {
-        margin-bottom: 48px;
-    }
-
-    .case-study-section {
-        padding-block: 32px 48px;
-    }
-
-    /* One feature card per row on mobile */
-
-    .feature-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .feature-item {
-        padding: 20px;
-    }
-
-    .case-study-end {
-        padding: 24px;
-    }
-
-    .about {
-    margin-top: 32px;
-    }
-
-    #contact {
-    margin-top: 48px;
+    html {
+        scroll-behavior: smooth;
     }
 }
