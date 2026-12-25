@@ -41,10 +41,15 @@ function renderPost(post) {
     title.textContent = post.title;
     document.title = `${post.title} | GProckstar`;
 
-    const content = document.createElement("p");
-    content.textContent = post.content;
+    const time = document.createElement("p");
+    time.className = "reading-time";
+    time.textContent = readingTime(post.content);
 
-    postContainer.replaceChildren(title, content);
+    const content = document.createElement("div");
+    content.className = "article-body";
+    content.append(renderMarkdown(post.content));
+
+    postContainer.replaceChildren(title, time, content);
 }
 
 loadPost()
