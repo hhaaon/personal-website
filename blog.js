@@ -41,16 +41,21 @@ function renderPosts(posts) {
         const preview = document.createElement("p");
         const link = document.createElement("a");
 
-        preview.textContent = post.content.length > 150
-            ? `${post.content.slice(0, 150).trimEnd()}…`
-            : post.content;
+        preview.textContent = previewOf(post.content);
 
         link.href = `./blog-post.html?id=${post.id}`;
         link.textContent = post.title;
 
         title.append(link);
 
-        article.append(title, preview);
+        const time = document.createElement("p");
+        time.className = "reading-time";
+        time.textContent = readingTime(post.content);
+
+        const summary = document.createElement("div");
+        summary.append(preview, time);
+
+        article.append(title, summary);
 
         container.append(article);
     }

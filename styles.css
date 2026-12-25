@@ -523,12 +523,131 @@ a:hover {
     line-height: 1.05;
 }
 
-#post h1 + p {
-    margin-top: 32px;
+.reading-time {
+    margin-top: 8px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+#post .reading-time {
+    margin-top: 16px;
+}
+
+/* Text written in Markdown */
+
+.article-body {
+    margin-top: 36px;
     font-size: 1.15rem;
     line-height: 1.7;
-    white-space: pre-wrap;
     overflow-wrap: break-word;
+}
+
+.article-body > * {
+    margin-block: 0;
+}
+
+.article-body > * + * {
+    margin-top: 1.2em;
+}
+
+.article-body p {
+    max-width: none;
+}
+
+.article-body h2 {
+    margin-top: 2em;
+    font-size: 1.75rem;
+}
+
+.article-body h3 {
+    margin-top: 1.8em;
+    font-size: 1.35rem;
+}
+
+.article-body h2 + *,
+.article-body h3 + * {
+    margin-top: 0.7em;
+}
+
+.article-body > :first-child {
+    margin-top: 0;
+}
+
+.article-body a {
+    color: var(--accent);
+}
+
+.article-body ul,
+.article-body ol {
+    padding-left: 1.4em;
+}
+
+.article-body li + li {
+    margin-top: 0.4em;
+}
+
+.article-body li::marker {
+    color: var(--accent);
+}
+
+.article-body blockquote {
+    margin-inline: 0;
+    padding-left: 1.2em;
+    border-left: 2px solid var(--rule);
+    color: var(--muted);
+}
+
+.article-body code {
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+    background: var(--hero);
+    font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+    font-size: 0.875em;
+}
+
+.article-body pre {
+    padding: 18px 20px;
+    border-radius: 8px;
+    background: var(--deep);
+    color: var(--on-deep);
+    line-height: 1.55;
+    overflow-x: auto;
+}
+
+.article-body pre code {
+    padding: 0;
+    background: none;
+    overflow-wrap: normal;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.article-body th,
+.article-body td {
+    min-width: 8em;
+    padding: 10px 16px 10px 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+}
+
+.article-body img {
+    border-radius: 8px;
+}
+
+.article-body hr {
+    margin-top: 2.4em;
+    border: 0;
+    border-top: 1px solid var(--rule);
 }
 
 .back-link {
