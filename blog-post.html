@@ -16,13 +16,16 @@
 
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="./fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./articles.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="./styles.css">
     <script src="./navigation.js" defer></script>
+    <script src="./copy.js" defer></script>
     <script src="./config.js" defer></script>
     <script src="./api.js" defer></script>
     <script src="./vendor/marked-18.4.1.js" defer></script>
     <script src="./vendor/dompurify-3.5.1.js" defer></script>
     <script src="./markdown.js" defer></script>
+    <script src="./parts.js" defer></script>
     <script src="./blog-post.js" defer></script>
 </head>
 
@@ -55,8 +58,9 @@
         <a class="back-link" href="./blog.html">&larr; All writing</a>
 
         <!-- Filled in by blog-post.js -->
-        <article id="post" aria-live="polite">
-            <p>Loading article…</p>
+        <article id="post">
+            <p class="loading" role="status">Loading article…</p>
+            <noscript><p>This article needs JavaScript.</p></noscript>
         </article>
     </main>
 
@@ -74,6 +78,10 @@
             <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
                 Get in touch
             </a>
+
+            <button type="button" class="button" data-copy="email" aria-live="polite">
+                Copy email address
+            </button>
 
             <a
                 class="button"

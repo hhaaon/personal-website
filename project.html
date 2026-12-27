@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Project | GProckstar</title>
+    <title>Case study | GProckstar</title>
     <meta name="description" content="Explore the projects, experiments, and ideas of GProckstar, an independent software builder.">
-    <meta property="og:title" content="Project | GProckstar">
+    <meta property="og:title" content="Case study | GProckstar">
     <meta property="og:description" content="Explore the projects, experiments, and ideas of GProckstar, an independent software builder.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://hhaaon.github.io/personal-website/images/social.png">
@@ -16,14 +16,16 @@
 
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="./fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./projects.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="./styles.css">
     <script src="./navigation.js" defer></script>
+    <script src="./copy.js" defer></script>
     <script src="./config.js" defer></script>
     <script src="./api.js" defer></script>
     <script src="./vendor/marked-18.4.1.js" defer></script>
     <script src="./vendor/dompurify-3.5.1.js" defer></script>
     <script src="./markdown.js" defer></script>
-    <script src="./project-parts.js" defer></script>
+    <script src="./parts.js" defer></script>
     <script src="./project-page.js" defer></script>
 </head>
 
@@ -52,13 +54,14 @@
         </nav>
     </header>
 
-    <main id="main" class="writing band">
-        <a class="back-link" href="./index.html#work">&larr; All work</a>
-
+    <main id="main">
         <!-- Filled in by project-page.js -->
-        <article id="project" aria-live="polite">
-            <p>Loading project…</p>
-        </article>
+        <div id="project">
+            <p class="loading band" role="status">Loading project…</p>
+            <noscript><p class="writing band">This page needs JavaScript.</p></noscript>
+        </div>
+
+        <p class="more-work band"><a href="./index.html#work">See all my work</a></p>
     </main>
 
     <!-- Contact -->
@@ -75,6 +78,10 @@
             <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
                 Get in touch
             </a>
+
+            <button type="button" class="button" data-copy="email" aria-live="polite">
+                Copy email address
+            </button>
 
             <a
                 class="button"

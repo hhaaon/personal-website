@@ -1,5 +1,5 @@
 // Turns an article's Markdown into safe page content.
-// Used by blog.js and blog-post.js, after the two libraries in vendor/.
+// Needs the two libraries in vendor/.
 
 function renderMarkdown(text) {
     const html = marked.parse(text, { gfm: true });
@@ -55,9 +55,4 @@ function previewOf(text, maxLength = 180) {
 
     const cut = words.slice(0, maxLength);
     return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
-}
-
-function readingTime(text) {
-    const words = text.trim().split(/\s+/).length;
-    return `${Math.max(1, Math.round(words / 220))} min read`;
 }

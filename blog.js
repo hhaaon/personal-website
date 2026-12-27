@@ -1,71 +1,64 @@
-const container = document.getElementById("posts");
+// Lists the articles, and the projects that have a case study.
+const articleList = document.getElementById("posts");
+const caseStudies = document.getElementById("case-studies");
 
-async function loadPosts() {
-    const saved = await loadSavedPosts();
+async function fillWritingPage() {
+    // Both at once, so that one list does not push the other down.
+    const [articles, projects] = await Promise.all([
+        loadSaved("articles.json"),
+        loadSaved("projects.json"),
+    ]);
 
-    if (saved.length > 0) renderPosts(saved);
+    showSavedThenLive({
+        saved: articles,
+        url: API_URL,
+        pick: ({ items }) => items,
+        show: showArticles,
+        say: (message) => { articleList.textContent = message; },
+    });
 
-    const slowTimer = setTimeout(() => {
-        if (saved.length === 0) {
-            container.textContent =
-                "The server is waking up. This can take a few minutes…";
-        }
-    }, 3000);
-
-    try {
-        const response = await fetchFromApi(API_URL);
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const { items } = await response.json();
-
-        if (items.length === 0) {
-            container.textContent = "No articles published yet.";
-        } else if (JSON.stringify(items) !== JSON.stringify(saved)) {
-            renderPosts(items);
-        }
-    } catch (error) {
-        console.error("Failed to load posts:", error);
-
-        // The saved copy is still good to read.
-        if (saved.length === 0) {
-            container.textContent =
-                "Articles could not be loaded. Please try again later.";
-        }
-    } finally {
-        clearTimeout(slowTimer);
-    }
+    showSavedThenLive({
+        saved: projects,
+        url: PROJECTS_URL,
+        pick: ({ items }) => items,
+        show: showCaseStudies,
+        say: () => {}, // The articles already show the message.
+    });
 }
 
-function renderPosts(posts) {
-    container.replaceChildren();
-
-    for (const post of posts) {
-        const article = document.createElement("article");
-        const title = document.createElement("h2");
-        const preview = document.createElement("p");
-        const link = document.createElement("a");
-
-        preview.textContent = previewOf(post.content);
-
-        link.href = `./blog-post.html?id=${post.id}`;
-        link.textContent = post.title;
-
-        title.append(link);
-
-        const time = document.createElement("p");
-        time.className = "reading-time";
-        time.textContent = readingTime(post.content);
-
-        const summary = document.createElement("div");
-        summary.append(preview, time);
-
-        article.append(title, summary);
-
-        container.append(article);
-    }
+function showArticles(articles) {
+    articleList.replaceChildren(...articles.map((article) => entry(
+        "h2",
+        link(`./blog-post.html?id=${article.id}`, article.title),
+        previewOf(article.content),
+        articleDetails(article),
+    )));
 }
 
-loadPosts();
+function showCaseStudies(projects) {
+    const written = projects.filter(caseStudyAddress);
+
+    caseStudies.hidden = written.length === 0;
+    caseStudies.querySelector(".entries").replaceChildren(...written.map((project) => entry(
+        "h3",
+        link(caseStudyAddress(project), project.name),
+        paragraphsOf(project.summary)[0],
+        project.technologies,
+    )));
+}
+
+// The title goes on the left, the text on the right.
+function entry(level, title, description, details) {
+    const heading = document.createElement(level);
+    heading.append(title);
+
+    const text = document.createElement("div");
+    text.append(paragraph(description), paragraph(details, "details"));
+
+    const article = document.createElement("article");
+    article.append(heading, text);
+
+    return article;
+}
+
+fillWritingPage();

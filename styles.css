@@ -66,6 +66,11 @@ html {
     scroll-padding-top: 24px;
 }
 
+/* Also for elements that have a layout, such as .split */
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     background: var(--page);
@@ -79,7 +84,9 @@ h2,
 h3,
 p,
 figure,
-ul {
+ul,
+dl,
+dd {
     margin: 0;
 }
 
@@ -142,6 +149,7 @@ a:hover {
 .button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 48px;
     padding: 10px 22px;
     border: 2px solid currentColor;
@@ -182,6 +190,19 @@ a:hover {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
+
+/* Keeps what follows out of view until it has its final place */
+.loading {
+    min-height: 100vh;
+}
+
+/* Useless without JavaScript */
+@media (scripting: none) {
+    .loading,
+    [data-copy] {
+        display: none;
+    }
 }
 
 .skip-link {
@@ -468,12 +489,15 @@ a:hover {
     --button-text: #14171c;
 }
 
+#projects {
+    margin-top: clamp(28px, 4vw, 48px);
+}
+
 .project {
     display: grid;
     grid-template-columns: 1.7fr 1fr;
     align-items: center;
     gap: clamp(28px, 4vw, 64px);
-    margin-top: clamp(28px, 4vw, 48px);
 }
 
 .screenshot {
@@ -509,14 +533,13 @@ a:hover {
     color: var(--on-deep-muted);
 }
 
-
 .project-stack {
     margin-top: 16px;
     font-size: 0.9375rem;
     font-weight: 500;
 }
 
-.project-list {
+.project + .project-list {
     margin-top: clamp(48px, 6vw, 88px);
 }
 
@@ -558,7 +581,7 @@ a:hover {
    6. TWO-COLUMN SECTIONS
 
    Heading on the left, text on the right.
-   Used by About and the case study.
+   Used by the homepage and case studies.
 ======================================== */
 
 .split {
@@ -574,6 +597,51 @@ a:hover {
 .lead {
     font-size: clamp(1.3rem, 2.2vw, 1.65rem);
     line-height: 1.35;
+}
+
+.split-body > .skills {
+    margin-top: 40px;
+}
+
+.skills div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 2px 24px;
+    padding-block: 12px;
+    border-top: 1px solid var(--rule);
+}
+
+.skills dt {
+    font-weight: 600;
+}
+
+.skills dd {
+    color: var(--muted);
+}
+
+#latest-writing ul {
+    padding: 0;
+    list-style: none;
+}
+
+#latest-writing li + li {
+    margin-top: 24px;
+}
+
+#latest-writing li a {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+#latest-writing li a:hover {
+    text-decoration: underline;
+}
+
+#latest-writing:not([hidden]) + #about {
+    padding-top: 0;
 }
 
 
@@ -637,7 +705,8 @@ a:hover {
     min-height: 280px;
 }
 
-#posts article {
+/* A list of articles or case studies */
+.entries article {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
     gap: 12px clamp(32px, 6vw, 96px);
@@ -645,63 +714,65 @@ a:hover {
     border-top: 1px solid var(--rule);
 }
 
+.entries h2,
+.entries h3 {
+    font-size: 1.6rem;
+}
+
+.entries h2 a,
+.entries h3 a {
+    text-decoration: none;
+}
+
+.entries h2 a:hover,
+.entries h3 a:hover {
+    text-decoration: underline;
+}
+
+.entries article p {
+    color: var(--muted);
+}
+
 #posts article:first-child {
     padding-top: 0;
     border-top: 0;
 }
 
-#posts h2 {
-    font-size: 1.6rem;
+#posts article:last-child {
+    margin-bottom: 40px;
 }
 
-#posts h2 a {
-    text-decoration: none;
+#case-studies > h2 {
+    margin-bottom: 28px;
 }
 
-#posts h2 a:hover {
-    text-decoration: underline;
-}
-
-#posts article p {
-    color: var(--muted);
-}
-
-#post,
-#project {
-    max-width: 720px;
-    margin-inline: auto;
-}
-
-#post h1,
-#project h1 {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    line-height: 1.05;
-}
-
-.reading-time {
+.details {
     margin-top: 8px;
     font-size: 0.9375rem;
     color: var(--muted);
 }
 
-#post .reading-time,
-#project .reading-time {
+#post {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+#post h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.05;
+}
+
+#post .details {
     margin-top: 16px;
 }
 
-#project .lead,
-#project > .screenshot {
-    margin-top: 28px;
-}
-
-#project .lead + .lead {
-    margin-top: 16px;
+#post .article-body {
+    margin-top: 36px;
 }
 
 /* Text written in Markdown */
 
 .article-body {
-    margin-top: 36px;
     font-size: 1.15rem;
     line-height: 1.7;
     overflow-wrap: break-word;
@@ -826,8 +897,8 @@ a:hover {
    9. CASE STUDY
 ======================================== */
 
-/* The screenshot sits half on the hero colour, half on the page. */
-.case-study-hero {
+/* A screenshot sits half on the hero colour, half on the page. */
+.case-study-hero:has(+ .case-study-preview) {
     padding-bottom: clamp(120px, 20vw, 280px);
 }
 
@@ -838,8 +909,18 @@ a:hover {
 
 .case-study-hero .case-study-intro {
     max-width: 34em;
+    margin-top: 20px;
     font-size: clamp(1.2rem, 2.2vw, 1.5rem);
     line-height: 1.4;
+}
+
+.case-study-hero .project-stack {
+    margin-top: 20px;
+}
+
+/* The size of a picture from the editor is not known before it has loaded. */
+.case-study-preview .screenshot {
+    aspect-ratio: auto 16 / 10;
 }
 
 .case-study-preview {
@@ -869,9 +950,31 @@ a:hover {
     color: var(--muted);
 }
 
+.phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    justify-content: center;
+    gap: clamp(16px, 4vw, 48px);
+}
+
+.phones + figcaption {
+    text-align: center;
+}
+
 .case-figure + .case-study-section,
 .case-study-section + .case-study-section {
     padding-top: 0;
+}
+
+.more-work {
+    max-width: none;
+    padding-top: 0;
+    font-weight: 600;
+}
+
+/* A project without an article */
+#project > :last-child:not(.case-study-section) {
+    margin-bottom: 48px;
 }
 
 .case-study-label {
@@ -960,12 +1063,10 @@ a:hover {
     .project,
     .split,
     .project-list article,
-    #posts article {
+    .entries article {
         grid-template-columns: minmax(0, 1fr);
     }
-}
 
-@media (max-width: 800px) {
     .project-links {
         flex-direction: row;
         gap: 24px;

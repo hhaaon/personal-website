@@ -32,7 +32,7 @@ jobs:
             jq --exit-status '.items | type == "array"' live.json
           }
           download "posts?size=20"
-          jq '{items: [.items[] | {id, title, content}]}' live.json > articles.json
+          jq '{items: [.items[] | {id, title, content, publishedAt}]}' live.json > articles.json
           download projects
           jq '{items}' live.json > projects.json
           rm live.json

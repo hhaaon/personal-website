@@ -20,7 +20,7 @@
     <link rel="preload" href="../fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <script src="../navigation.js" defer></script>
-    <script src="../project.js" defer></script>
+    <script src="../copy.js" defer></script>
 </head>
 
 <body>
@@ -74,7 +74,7 @@
                     View code on GitHub
                 </a>
 
-                <button type="button" class="button" id="copy-project-link">
+                <button type="button" class="button" data-copy="page" aria-live="polite">
                     Copy project link
                 </button>
             </div>
@@ -107,9 +107,23 @@
             <div class="split-body">
                 <p>The same idea turns up in books, videos and podcasts, worded differently each time. In most note apps, that becomes ten separate notes.</p>
                 <p>In Knowledge it becomes one <em>principle</em> that grows richer with every new quote and source.</p>
-
             </div>
         </section>
+
+        <figure class="case-figure band">
+            <img
+                class="screenshot"
+                src="../images/knowledge-file.webp"
+                srcset="../images/knowledge-file-1000.webp 1000w, ../images/knowledge-file.webp 1600w"
+                sizes="(max-width: 1100px) 90vw, 1000px"
+                width="1600"
+                height="1000"
+                alt="Filing a Vietnamese quote in Knowledge, next to a list of the five closest principles. Consistency beats intensity comes first"
+                loading="lazy"
+            >
+
+            <figcaption>A Vietnamese quote about small daily steps, next to the five closest principles in the library.</figcaption>
+        </figure>
 
         <section class="case-study-section split band">
             <div>
@@ -130,8 +144,13 @@
                     </article>
 
                     <article class="feature-item">
+                        <h3>No duplicates</h3>
+                        <p>When you file an idea, see the principles closest in meaning, in English or Vietnamese. Merge two that say the same without losing a word.</p>
+                    </article>
+
+                    <article class="feature-item">
                         <h3>Whole books</h3>
-                        <p>Give it a PDF, EPUB, Word or text file. It lists the principles it finds, each with the exact passage.</p>
+                        <p>Give it a PDF, EPUB, Word or text file and pick the chapters. It lists the principles it finds, each with the exact passage.</p>
                     </article>
 
                     <article class="feature-item">
@@ -147,6 +166,11 @@
                     <article class="feature-item">
                         <h3>Separate accounts</h3>
                         <p>Invite family and friends, each with a private library of their own.</p>
+                    </article>
+
+                    <article class="feature-item">
+                        <h3>Open to other apps</h3>
+                        <p>A book reader, for example, can send ideas with the book, author and page.</p>
                     </article>
                 </div>
             </div>
@@ -183,6 +207,9 @@
                 <h3>A small model gets asked twice</h3>
                 <p>Asked for related ideas, a small local model pads its list with far-fetched ones. Shown its own suggestions again as pairs, it recognises most of the bad ones. So one request proposes and a second one judges.</p>
 
+                <h3>&ldquo;Closest&rdquo;, not &ldquo;the same&rdquo;</h3>
+                <p>In a trial with 36 sayings, no similarity score could tell the same idea from a merely similar one. So the app shows the five closest principles, and you decide.</p>
+
                 <h3>A captured idea is not lost</h3>
                 <p>Each capture is stored on the device first and removed only when the server confirms it. Every capture has its own ID, so sending it twice is harmless.</p>
 
@@ -190,6 +217,30 @@
                 <p>Without the models, you can still capture, file, browse and connect ideas by hand. AI suggestions are never saved to your ideas or connections without your approval.</p>
             </div>
         </section>
+
+        <figure class="case-figure band">
+            <div class="phones">
+                <img
+                    class="screenshot"
+                    src="../images/knowledge-phone-library.webp"
+                    width="780"
+                    height="1328"
+                    alt="The library on a phone, with a quote of the day, a search field and categories"
+                    loading="lazy"
+                >
+
+                <img
+                    class="screenshot"
+                    src="../images/knowledge-phone-map.webp"
+                    width="780"
+                    height="1328"
+                    alt="The map of ideas on a phone, in dark mode"
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>The same library on a phone, in light and dark mode.</figcaption>
+        </figure>
 
         <section class="case-study-section split band">
             <div>
@@ -240,8 +291,8 @@
             <div class="split-body">
                 <ul class="limitations-list">
                     <li>
-                        It is built for private use over a private
-                        connection, not for the open internet.
+                        It is made for you and people you know, not
+                        as a public service.
                     </li>
                     <li>
                         The setup scripts are for Windows only.
@@ -251,8 +302,7 @@
                         answers still need checking.
                     </li>
                     <li>
-                        Next: suggest matching principles by meaning,
-                        merge duplicates, and import notes from Obsidian.
+                        Next: import notes from Obsidian.
                     </li>
                 </ul>
 
@@ -266,6 +316,7 @@
             </div>
         </section>
 
+        <p class="more-work band"><a href="../index.html#work">See all my work</a></p>
     </main>
 
     <!-- Contact -->
@@ -282,6 +333,10 @@
             <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
                 Get in touch
             </a>
+
+            <button type="button" class="button" data-copy="email" aria-live="polite">
+                Copy email address
+            </button>
 
             <a
                 class="button"

@@ -61,12 +61,15 @@
         return isUp("postgres") ? "redis down" : "both down";
     }
 
-    function update() {
+    // Shows what happens now, and plays it again where it differs from before.
+    function update(before) {
         const situation = currentSituation();
 
         for (const [request, outcomes] of Object.entries(OUTCOMES)) {
             const lane = demo.querySelector(`[data-request="${request}"]`);
             const { redis, postgres, result } = outcomes[situation];
+
+            if (outcomes[before] !== outcomes[situation]) play(lane);
 
             for (const [part, [text, state]] of Object.entries({ redis, postgres })) {
                 const step = lane.querySelector(`[data-part="${part}"]`);
@@ -82,14 +85,35 @@
         }
     }
 
+    // The request travels along its lane: a line grows, then the next box appears.
+    function play(lane) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        lane.querySelectorAll(".step, .result").forEach((box, index) => {
+            const timing = {
+                delay: index * 260,
+                duration: 260,
+                easing: "ease-out",
+                fill: "backwards",
+            };
+
+            box.animate({ opacity: [0, 1] }, timing);
+            box.animate(
+                { clipPath: ["inset(0 100% 100% 0)", "inset(0)"] },
+                { ...timing, pseudoElement: "::before" },
+            );
+        });
+    }
+
     for (const [part, button] of Object.entries(switches)) {
         button.disabled = false;
 
         button.addEventListener("click", () => {
+            const before = currentSituation();
             const nowUp = !isUp(part);
             button.setAttribute("aria-checked", String(nowUp));
             button.querySelector(".switch-state").textContent = nowUp ? "Running" : "Down";
-            update();
+            update(before);
         });
     }
 }
