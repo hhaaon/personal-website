@@ -9,6 +9,10 @@
     <meta property="og:title" content="GProckstar | Software Builder">
     <meta property="og:description" content="GProckstar builds backends and full-stack apps with Java, Spring Boot, PostgreSQL and React, designed to keep working when parts of them fail.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hhaaon.github.io/personal-website/images/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:url" content="https://hhaaon.github.io/personal-website/">
+    <link rel="canonical" href="https://hhaaon.github.io/personal-website/">
     <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
 
@@ -16,9 +20,11 @@
     <link rel="preload" href="./fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
     <script src="./navigation.js" defer></script>
-    <script src="./notes.js" defer></script>
+    <script src="./outage.js" defer></script>
     <script src="./config.js" defer></script>
-    <script src="./wake.js" defer></script>
+    <script src="./api.js" defer></script>
+    <script src="./project-parts.js" defer></script>
+    <script src="./projects.js" defer></script>
 </head>
 
 <body>
@@ -67,151 +73,100 @@
                 </div>
             </div>
 
-            <!-- Drawn by notes.js -->
-            <figure class="note-figure">
-                <svg
-                    id="note-field"
-                    viewBox="0 0 1200 324"
-                    role="img"
-                    aria-label="A field of 360 small notes. One is highlighted and linked to three others."
-                ></svg>
+            <!-- Updated by outage.js. The text here is the case with Redis down. -->
+            <div id="outage" class="outage" role="group" aria-labelledby="outage-title">
+                <div class="outage-top">
+                    <h2 id="outage-title">Try it: break my URL shortener</h2>
 
-                <figcaption>
-                    Point at a note to link it to others, as ideas
-                    are linked in Knowledge. The links here are
-                    illustrative.
-                </figcaption>
-            </figure>
+                    <div class="part-switches">
+                    <button
+                        type="button"
+                        role="switch"
+                        id="switch-redis"
+                        class="part-switch"
+                        aria-checked="false"
+                        disabled
+                    >
+                        <span class="switch-track" aria-hidden="true"></span>
+                        <span>Redis</span>
+                        <span class="switch-state" aria-hidden="true">Down</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        role="switch"
+                        id="switch-postgres"
+                        class="part-switch"
+                        aria-checked="true"
+                        disabled
+                    >
+                        <span class="switch-track" aria-hidden="true"></span>
+                        <span>PostgreSQL</span>
+                        <span class="switch-state" aria-hidden="true">Running</span>
+                    </button>
+                    </div>
+                </div>
+
+                <div aria-live="polite">
+                    <div class="lane" data-request="open">
+                        <p class="request">Someone opens a short link</p>
+                        <div class="step" data-part="redis" data-state="down">
+                            <span class="step-name">Redis</span>
+                            <span class="step-text">Down, so skip it</span>
+                        </div>
+                        <div class="step" data-part="postgres" data-state="used">
+                            <span class="step-name">PostgreSQL</span>
+                            <span class="step-text">Finds the link</span>
+                        </div>
+
+                        <p class="result" data-kind="ok">
+                            <strong>The link still opens</strong>
+                            <span>Just a little slower</span>
+                        </p>
+                    </div>
+
+                    <div class="lane" data-request="create">
+                        <p class="request">Someone creates a short link</p>
+                        <div class="step" data-part="redis" data-state="down">
+                            <span class="step-name">Redis</span>
+                            <span class="step-text">Down, so it can't count requests</span>
+                        </div>
+                        <div class="step" data-part="postgres" data-state="idle">
+                            <span class="step-name">PostgreSQL</span>
+                            <span class="step-text">Never asked</span>
+                        </div>
+
+                        <p class="result" data-kind="refused">
+                            <strong>Refused on purpose</strong>
+                            <span>Or an outage would let everyone in</span>
+                        </p>
+                    </div>
+                </div>
+
+                <p class="outage-note">
+                    A simulation of the rules in
+                    <a
+                        href="https://github.com/hhaaon/URL-Shortener"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >the real code</a>.
+                </p>
+            </div>
         </section>
 
         <!-- Selected Work -->
         <section id="work" class="selected-work band">
             <h2>Selected work</h2>
 
-            <article class="project">
-                <img
-                    class="screenshot"
-                    src="./images/knowledge-map.webp"
-                    width="2040"
-                    height="1275"
-                    alt="The map in Knowledge: principles grouped by category, with one selected and dotted lines to two suggested connections"
-                    loading="lazy"
-                >
-
-                <div>
-                    <h3>Knowledge</h3>
-
-                    <p class="project-status">
-                        Full-stack app, in development
+            <!-- Filled in by projects.js. Edit the projects in the blog editor. -->
+            <div id="projects">
+                <p>Loading projects…</p>
+                <noscript>
+                    <p>
+                        This list needs JavaScript. All projects are also
+                        <a href="https://github.com/hhaaon">on GitHub</a>.
                     </p>
-
-                    <p class="project-problem">
-                        The same idea turns up in ten books, and
-                        most note apps store it ten times.
-                    </p>
-
-                    <p class="project-solution">
-                        Knowledge stores each idea once, with
-                        everyone's way of saying it underneath.
-                        Local AI models suggest connections, read
-                        whole books and answer questions from your
-                        own library.
-                    </p>
-
-                    <p class="project-stack">
-                        Spring Boot 4, PostgreSQL 18, React 19,
-                        TypeScript, Ollama
-                    </p>
-
-                    <div class="actions">
-                        <a
-                            class="button button-solid"
-                            href="./projects/knowledge.html"
-                        >
-                            Read the case study
-                        </a>
-
-                        <a
-                            class="button"
-                            href="https://github.com/hhaaon/My-knowledge-app"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            View code
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Smaller projects -->
-            <div class="project-list">
-                <article>
-                    <h3>Blog API</h3>
-
-                    <div>
-                        <p>The backend behind this site's <a href="./blog.html">Writing page</a>. If its Redis cache fails, reads fall back to PostgreSQL. Only the author or an admin can edit a post, and simultaneous edits cannot silently overwrite each other.</p>
-                        <p class="project-stack">Java 21, Spring Boot 4, PostgreSQL, Redis, Flyway</p>
-                    </div>
-
-                    <a
-                        href="https://github.com/hhaaon/blog-api"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Code<span class="visually-hidden"> for Blog API</span>
-                    </a>
-                </article>
-
-                <article>
-                    <h3>URL Shortener</h3>
-
-                    <div>
-                        <p>Redirects survive a Redis outage, but creating links stops, because a broken rate limiter should not let everyone in. The limiter is a token bucket that runs as one atomic Lua script.</p>
-                        <p class="project-stack">Java 21, JDBC, PostgreSQL, Redis</p>
-                    </div>
-
-                    <a
-                        href="https://github.com/hhaaon/URL-Shortener"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Code<span class="visually-hidden"> for URL Shortener</span>
-                    </a>
-                </article>
-
-                <article>
-                    <h3>Authentication Service</h3>
-
-                    <div>
-                        <p>Login built without Spring Security, so every step can be read: Argon2id password hashing, server-side sessions with idle and absolute expiry, and CSRF protection.</p>
-                        <p class="project-stack">Java 21, JDBC, PostgreSQL</p>
-                    </div>
-
-                    <a
-                        href="https://github.com/hhaaon/Authentication-Service"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Code<span class="visually-hidden"> for Authentication Service</span>
-                    </a>
-                </article>
-
-                <article>
-                    <h3>Knowledge OS</h3>
-
-                    <div>
-                        <p>
-                            An earlier experiment that searches Markdown
-                            notes by meaning. It taught me that a relevant
-                            passage is not always a useful one.
-                        </p>
-                        <p class="project-stack">Python, Streamlit, Ollama</p>
-                    </div>
-
-                    <a href="./projects/knowledge-os.html">
-                        Case study<span class="visually-hidden"> for Knowledge OS</span>
-                    </a>
-                </article>
+                </noscript>
             </div>
         </section>
 

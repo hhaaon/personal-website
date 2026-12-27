@@ -1,38 +1,45 @@
+const container = document.getElementById("posts");
+
 async function loadPosts() {
+    const saved = await loadSavedPosts();
+
+    if (saved.length > 0) renderPosts(saved);
+
+    const slowTimer = setTimeout(() => {
+        if (saved.length === 0) {
+            container.textContent =
+                "The server is waking up. This can take a few minutes…";
+        }
+    }, 3000);
+
     try {
-        const response = await fetchFromApi(
-            API_URL,
-            document.getElementById("posts"),
-        );
-    
+        const response = await fetchFromApi(API_URL);
+
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
 
-        const data = await response.json();
+        const { items } = await response.json();
 
-        const postContainer = document.getElementById("posts");
-
-        if (data.items.length === 0) {
-            postContainer.textContent = "No articles published yet.";
-            return;
+        if (items.length === 0) {
+            container.textContent = "No articles published yet.";
+        } else if (JSON.stringify(items) !== JSON.stringify(saved)) {
+            renderPosts(items);
         }
-
-        renderPosts(data.items);
-
     } catch (error) {
-
-        const postContainer = document.getElementById("posts");
-
-        postContainer.textContent = "Articles could not be loaded. Please try again later.";
         console.error("Failed to load posts:", error);
-    }
 
+        // The saved copy is still good to read.
+        if (saved.length === 0) {
+            container.textContent =
+                "Articles could not be loaded. Please try again later.";
+        }
+    } finally {
+        clearTimeout(slowTimer);
+    }
 }
 
 function renderPosts(posts) {
-    const container = document.getElementById("posts");
-
     container.replaceChildren();
 
     for (const post of posts) {

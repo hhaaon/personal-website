@@ -1,42 +1,57 @@
+const postContainer = document.getElementById("post");
+
 async function loadPost() {
-    
     const params = new URLSearchParams(window.location.search);
     const id = Number(params.get("id"));
-
-    const postContainer = document.getElementById("post");
 
     if (!Number.isSafeInteger(id) || id <= 0) {
         postContainer.textContent = "Invalid article link.";
         return;
     }
 
+    const saved = (await loadSavedPosts()).find((post) => post.id === id);
+
+    if (saved) renderPost(saved);
+
+    const slowTimer = setTimeout(() => {
+        if (!saved) {
+            postContainer.textContent =
+                "The server is waking up. This can take a few minutes…";
+        }
+    }, 3000);
+
     try {
-        const response = await fetchFromApi(
-            `${API_URL}/${id}`,
-            postContainer,
-        );
+        const response = await fetchFromApi(`${API_URL}/${id}`);
 
         if (response.status === 404) {
             postContainer.textContent = "Article not found.";
-            return
+            return;
         }
 
-        if(!response.ok) {
-            throw new Error("Failed to load article.");
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const post = await response.json();
-        renderPost(post)
+
+        // Don't redraw, and move the reader, when nothing changed.
+        if (post.title !== saved?.title || post.content !== saved?.content) {
+            renderPost(post);
+        }
     } catch (error) {
-        postContainer.textContent = "This article could not be loaded. Please try again later.";
         console.error("Failed to load post:", error);
+
+        // The saved copy is still good to read.
+        if (!saved) {
+            postContainer.textContent =
+                "This article could not be loaded. Please try again later.";
+        }
+    } finally {
+        clearTimeout(slowTimer);
     }
-    
 }
 
 function renderPost(post) {
-    const postContainer = document.getElementById("post");
-
     const title = document.createElement("h1");
     title.textContent = post.title;
     document.title = `${post.title} | GProckstar`;
@@ -52,4 +67,4 @@ function renderPost(post) {
     postContainer.replaceChildren(title, time, content);
 }
 
-loadPost()
+loadPost();

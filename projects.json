@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Knowledge",
+      "status": "Full-stack app, in development",
+      "summary": "The same idea turns up in ten books, and most note apps store it ten times.\n\nKnowledge stores each idea once, with everyone's way of saying it underneath. Local AI models suggest connections, read whole books and answer questions from your own library.",
+      "technologies": "Spring Boot 4, PostgreSQL 18, React 19, TypeScript, Ollama",
+      "codeUrl": "https://github.com/hhaaon/My-knowledge-app",
+      "imageUrl": "https://hhaaon.github.io/personal-website/images/knowledge-map.webp",
+      "imageDescription": "The map in Knowledge: principles grouped by category, with one selected and dotted lines to two suggested connections",
+      "article": "",
+      "articleUrl": "https://hhaaon.github.io/personal-website/projects/knowledge.html",
+      "publishedAt": "2026-12-27T10:12:14.749814Z",
+      "updatedAt": "2026-12-27T10:12:14.749814Z",
+      "version": 0
+    },
+    {
+      "id": 2,
+      "name": "Blog API",
+      "status": "",
+      "summary": "The backend behind this site's Writing page and project list. If its Redis cache fails, reads fall back to PostgreSQL. Only the author or an admin can edit a post, and simultaneous edits cannot silently overwrite each other.",
+      "technologies": "Java 21, Spring Boot 4, PostgreSQL, Redis, Flyway",
+      "codeUrl": "https://github.com/hhaaon/blog-api",
+      "imageUrl": "",
+      "imageDescription": "",
+      "article": "",
+      "articleUrl": "",
+      "publishedAt": "2026-12-27T10:12:14.749814Z",
+      "updatedAt": "2026-12-27T10:12:14.749814Z",
+      "version": 0
+    },
+    {
+      "id": 3,
+      "name": "URL Shortener",
+      "status": "",
+      "summary": "Redirects survive a Redis outage, but creating links stops, because a broken rate limiter should not let everyone in. The limiter is a token bucket that runs as one atomic Lua script.",
+      "technologies": "Java 21, JDBC, PostgreSQL, Redis",
+      "codeUrl": "https://github.com/hhaaon/URL-Shortener",
+      "imageUrl": "",
+      "imageDescription": "",
+      "article": "",
+      "articleUrl": "",
+      "publishedAt": "2026-12-27T10:12:14.749814Z",
+      "updatedAt": "2026-12-27T10:12:14.749814Z",
+      "version": 0
+    },
+    {
+      "id": 4,
+      "name": "Authentication Service",
+      "status": "",
+      "summary": "Login built without Spring Security, so every step can be read: Argon2id password hashing, server-side sessions with idle and absolute expiry, and CSRF protection.",
+      "technologies": "Java 21, JDBC, PostgreSQL",
+      "codeUrl": "https://github.com/hhaaon/Authentication-Service",
+      "imageUrl": "",
+      "imageDescription": "",
+      "article": "",
+      "articleUrl": "",
+      "publishedAt": "2026-12-27T10:12:14.749814Z",
+      "updatedAt": "2026-12-27T10:12:14.749814Z",
+      "version": 0
+    },
+    {
+      "id": 5,
+      "name": "Knowledge OS",
+      "status": "",
+      "summary": "An earlier experiment that searches Markdown notes by meaning. It taught me that a relevant passage is not always a useful one.",
+      "technologies": "Python, Streamlit, Ollama",
+      "codeUrl": "",
+      "imageUrl": "",
+      "imageDescription": "",
+      "article": "",
+      "articleUrl": "https://hhaaon.github.io/personal-website/projects/knowledge-os.html",
+      "publishedAt": "2026-12-27T10:12:14.749814Z",
+      "updatedAt": "2026-12-27T10:12:14.749814Z",
+      "version": 0
+    }
+  ]
+}
