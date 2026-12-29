@@ -37,92 +37,51 @@ async function fillHomepage() {
 
 // ---------- Projects ----------
 
-// The first project is shown large if it has a picture.
+// The first project is shown large if it has a picture. The others get one
+// sentence each: the rest is in the case study.
 function showProjects(projects) {
-    const large = projects[0]?.imageUrl ? projects[0] : null;
-    const others = projects.filter((project) => project !== large);
-
-    projectList.replaceChildren();
+    projectList.replaceChildren(...projects.map((project, index) => (
+        index === 0 && project.imageUrl ? largeProject(project) : smallProject(project)
+    )));
 
     if (projects.length === 0) projectList.textContent = "No projects published yet.";
-    if (large) projectList.append(largeProject(large));
-
-    if (others.length > 0) {
-        const list = document.createElement("div");
-        list.className = "project-list";
-        list.append(...others.map(smallProject));
-        projectList.append(list);
-    }
 }
 
 function largeProject(project) {
-    const article = document.createElement("article");
-    article.className = "project";
-
     const text = document.createElement("div");
-    text.append(headingOf(project));
-    if (project.status) text.append(paragraph(project.status, "project-status"));
-
-    const [opening, ...rest] = paragraphsOf(project.summary);
-    text.append(paragraph(opening, "project-problem"));
-    text.append(...rest.map((part) => paragraph(part, "project-solution")));
-
-    if (project.technologies) {
-        text.append(paragraph(project.technologies, "project-stack"));
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
+    text.append(...paragraphsOf(project.summary).map((part) => paragraph(part)));
 
     const address = caseStudyAddress(project);
-    if (address) actions.append(link(address, "Read the case study", "button button-solid"));
-    if (project.codeUrl) actions.append(codeLink(project, "View code", "button"));
-    if (actions.hasChildNodes()) text.append(actions);
+    if (address) {
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        actions.append(link(address, "Read the case study", "button button-solid"));
+        text.append(actions);
+    }
 
-    article.append(projectImage(project), text);
-
+    const article = document.createElement("article");
+    article.className = "project project-large";
+    article.append(projectImage(project), headingOf(project), text);
     return article;
 }
 
 function smallProject(project) {
-    const article = document.createElement("article");
-
-    const name = document.createElement("div");
-    name.append(headingOf(project));
-    if (project.status) name.append(paragraph(project.status, "project-status"));
-
     const text = document.createElement("div");
-    text.append(...paragraphsOf(project.summary).map((part) => paragraph(part)));
+    text.append(paragraph(firstSentenceOf(project.summary)));
+    if (project.technologies) text.append(paragraph(project.technologies, "details"));
 
-    if (project.technologies) {
-        text.append(paragraph(project.technologies, "project-stack"));
-    }
-
-    const links = document.createElement("div");
-    links.className = "project-links";
-
-    const address = caseStudyAddress(project);
-    if (address) links.append(nameTheProject(link(address, "Case study"), project));
-    if (project.codeUrl) links.append(nameTheProject(codeLink(project, "Code"), project));
-
-    article.append(name, text, links);
-
+    const article = document.createElement("article");
+    article.className = "project project-small";
+    article.append(headingOf(project), text);
     return article;
 }
 
+// The name links to the case study, or to the code while there is none.
 function headingOf(project) {
     const heading = document.createElement("h3");
-    heading.textContent = project.name;
+    const address = caseStudyAddress(project) || project.codeUrl;
+    heading.append(address ? link(address, project.name) : project.name);
     return heading;
-}
-
-// Screen readers can list the links of a page without the text around them.
-function nameTheProject(element, project) {
-    const name = document.createElement("span");
-    name.className = "visually-hidden";
-    name.textContent = ` for ${project.name}`;
-    element.append(name);
-    return element;
 }
 
 

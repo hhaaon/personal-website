@@ -53,22 +53,12 @@ function introduction(project) {
         section.append(paragraph(project.technologies, "project-stack"));
     }
 
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
     if (project.codeUrl) {
-        actions.append(codeLink(project, "View code on GitHub", "button button-solid"));
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        actions.append(codeLink(project, "View code on GitHub", "button"));
+        section.append(actions);
     }
-
-    const copyButton = document.createElement("button");
-    copyButton.type = "button";
-    copyButton.className = "button";
-    copyButton.dataset.copy = "page";
-    copyButton.ariaLive = "polite";
-    copyButton.textContent = "Copy project link";
-
-    actions.append(copyButton);
-    section.append(actions);
 
     return section;
 }

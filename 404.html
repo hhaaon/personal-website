@@ -7,14 +7,11 @@
     <title>Page not found | GProckstar</title>
     <meta name="robots" content="noindex">
     <meta name="description" content="Ideas, engineering lessons, and reflections from GProckstar, an independent software builder.">
-    <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0b4a3b">
 
     <link rel="icon" href="/personal-website/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/personal-website/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/personal-website/styles.css">
-    <script src="/personal-website/navigation.js" defer></script>
-    <script src="/personal-website/copy.js" defer></script>
 </head>
 
 <body>
@@ -25,19 +22,9 @@
     <header class="site-header band">
         <a class="site-name" href="/personal-website/index.html">GProckstar</a>
 
-        <button
-            type="button"
-            class="menu-toggle button"
-            aria-controls="primary-nav"
-            aria-expanded="false"
-        >
-            Menu
-        </button>
-
-        <nav id="primary-nav" aria-label="Primary navigation">
-            <a href="/personal-website/index.html#work">Work</a>
-            <a href="/personal-website/blog.html">Writing</a>
-            <a href="/personal-website/index.html#about">About</a>
+        <nav aria-label="Primary navigation">
+            <a href="/personal-website/#work">Work</a>
+            <a href="/personal-website/#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
@@ -45,11 +32,9 @@
     <main id="main">
         <section class="page-intro band not-found">
             <h1>This page doesn't exist.</h1>
-            <p>The rest of the site still works.</p>
 
             <div class="actions">
                 <a class="button button-solid" href="/personal-website/">Go to the homepage</a>
-                <a class="button" href="/personal-website/blog.html">Read my writing</a>
             </div>
         </section>
     </main>
@@ -58,34 +43,9 @@
     <footer id="contact" class="contact band">
         <h2>Let's build something meaningful.</h2>
 
-        <p class="contact-description">
-            Have feedback on my projects, an interesting
-            software problem, or an idea worth discussing?
-            I'd love to hear from you.
-        </p>
-
         <div class="actions">
-            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
-                Get in touch
-            </a>
-
-            <button type="button" class="button" data-copy="email" aria-live="polite">
-                Copy email address
-            </button>
-
-            <a
-                class="button"
-                href="https://github.com/hhaaon"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-        </div>
-
-        <div class="contact-bottom">
-            <span>GProckstar</span>
-            <span>Software Builder</span>
+            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">Email me</a>
+            <a class="button" href="https://github.com/hhaaon">GitHub</a>
         </div>
     </footer>
 

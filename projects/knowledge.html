@@ -13,14 +13,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://hhaaon.github.io/personal-website/projects/knowledge.html">
     <link rel="canonical" href="https://hhaaon.github.io/personal-website/projects/knowledge.html">
-    <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0b4a3b">
 
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="../fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
-    <script src="../navigation.js" defer></script>
-    <script src="../copy.js" defer></script>
 </head>
 
 <body>
@@ -31,18 +28,8 @@
     <header class="site-header band">
         <a class="site-name" href="../index.html">GProckstar</a>
 
-        <button
-            type="button"
-            class="menu-toggle button"
-            aria-controls="primary-nav"
-            aria-expanded="false"
-        >
-            Menu
-        </button>
-
-        <nav id="primary-nav" aria-label="Primary navigation">
+        <nav aria-label="Primary navigation">
             <a href="../index.html#work">Work</a>
-            <a href="../blog.html">Writing</a>
             <a href="../index.html#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -73,10 +60,6 @@
                 >
                     View code on GitHub
                 </a>
-
-                <button type="button" class="button" data-copy="page" aria-live="polite">
-                    Copy project link
-                </button>
             </div>
         </section>
 
@@ -86,7 +69,7 @@
                 class="screenshot"
                 src="../images/knowledge-map.webp"
                 srcset="../images/knowledge-map-1000.webp 1000w, ../images/knowledge-map.webp 2040w"
-                sizes="(max-width: 1340px) 90vw, 1240px"
+                sizes="(max-width: 1100px) 90vw, 1000px"
                 width="2040"
                 height="1275"
                 alt="The map in Knowledge: principles grouped by category, with one selected and dotted lines to two suggested connections"
@@ -100,7 +83,6 @@
 
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">The problem</p>
                 <h2>One idea ends up as ten notes.</h2>
             </div>
 
@@ -127,17 +109,11 @@
 
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">What it does</p>
                 <h2>From a passing thought to an answer.</h2>
             </div>
 
             <div class="split-body">
                 <div class="feature-grid">
-                    <article class="feature-item">
-                        <h3>Quick capture</h3>
-                        <p>Save a thought in seconds and sort it later. On the iPhone this also works offline.</p>
-                    </article>
-
                     <article class="feature-item">
                         <h3>One idea, many voices</h3>
                         <p>Browse by category, tag or person, and see how different people put the same idea.</p>
@@ -156,23 +132,7 @@
                     <article class="feature-item">
                         <h3>Advice from your library</h3>
                         <p>Ask a question and get an answer built on your own principles, with links to the ones it used.</p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>A map of ideas</h3>
-                        <p>See how principles connect, and approve or reject the links a local model suggests.</p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>Separate accounts</h3>
-                        <p>Invite family and friends, each with a private library of their own.</p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>Open to other apps</h3>
-                        <p>A book reader, for example, can send ideas with the book, author and page.</p>
-                    </article>
-                </div>
+                    </article>                </div>
             </div>
         </section>
 
@@ -193,7 +153,6 @@
 
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">Engineering decisions</p>
                 <h2>Assume every part will fail or be wrong.</h2>
             </div>
 
@@ -204,12 +163,6 @@
                 <h3>The AI has to show its evidence</h3>
                 <p>When a model finds a principle in a book, it must copy the passage it came from. Code then looks for that passage in the text, and drops the principle if it is not there. Key points about people are checked the same way.</p>
 
-                <h3>A small model gets asked twice</h3>
-                <p>Asked for related ideas, a small local model pads its list with far-fetched ones. Shown its own suggestions again as pairs, it recognises most of the bad ones. So one request proposes and a second one judges.</p>
-
-                <h3>&ldquo;Closest&rdquo;, not &ldquo;the same&rdquo;</h3>
-                <p>In a trial with 36 sayings, no similarity score could tell the same idea from a merely similar one. So the app shows the five closest principles, and you decide.</p>
-
                 <h3>A captured idea is not lost</h3>
                 <p>Each capture is stored on the device first and removed only when the server confirms it. Every capture has its own ID, so sending it twice is harmless.</p>
 
@@ -218,76 +171,19 @@
             </div>
         </section>
 
-        <figure class="case-figure band">
-            <div class="phones">
-                <img
-                    class="screenshot"
-                    src="../images/knowledge-phone-library.webp"
-                    width="780"
-                    height="1328"
-                    alt="The library on a phone, with a quote of the day, a search field and categories"
-                    loading="lazy"
-                >
-
-                <img
-                    class="screenshot"
-                    src="../images/knowledge-phone-map.webp"
-                    width="780"
-                    height="1328"
-                    alt="The map of ideas on a phone, in dark mode"
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>The same library on a phone, in light and dark mode.</figcaption>
-        </figure>
-
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">Technology</p>
                 <h2>One API, one web app, local models.</h2>
             </div>
 
             <div class="split-body">
-                <h3>Backend</h3>
-                <ul class="technology-list">
-                    <li>Java 21</li>
-                    <li>Spring Boot 4</li>
-                    <li>PostgreSQL 18</li>
-                    <li>Flyway</li>
-                </ul>
-
-                <h3>Frontend</h3>
-                <ul class="technology-list">
-                    <li>React 19</li>
-                    <li>TypeScript</li>
-                    <li>Vite</li>
-                    <li>TanStack Query</li>
-                    <li>D3</li>
-                </ul>
-
-                <h3>Local AI</h3>
-                <ul class="technology-list">
-                    <li>Ollama</li>
-                    <li>Gemma 4 E4B</li>
-                    <li>BGE-M3</li>
-                    <li>FLUX.2 klein</li>
-                </ul>
-
-                <p>
-                    GitHub Actions runs the backend tests against a
-                    real PostgreSQL database on every push to main,
-                    and lints and builds the frontend.
-                </p>
-
-                <h3>Built with Claude Code</h3>
+                <p>Java 21, Spring Boot 4 and PostgreSQL 18 on the server, React 19 and TypeScript in the browser, and Ollama for the local AI.</p>
                 <p>I chose the features and directed the work. Claude Code wrote most of the code.</p>
             </div>
         </section>
 
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">Limits and next steps</p>
                 <h2>Made for people you know.</h2>
             </div>
 
@@ -308,14 +204,6 @@
                         Next: import notes from Obsidian.
                     </li>
                 </ul>
-
-                <a
-                    href="https://github.com/hhaaon/My-knowledge-app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Explore the code on GitHub
-                </a>
             </div>
         </section>
 
@@ -326,34 +214,9 @@
     <footer id="contact" class="contact band">
         <h2>Let's build something meaningful.</h2>
 
-        <p class="contact-description">
-            Have feedback on my projects, an interesting
-            software problem, or an idea worth discussing?
-            I'd love to hear from you.
-        </p>
-
         <div class="actions">
-            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
-                Get in touch
-            </a>
-
-            <button type="button" class="button" data-copy="email" aria-live="polite">
-                Copy email address
-            </button>
-
-            <a
-                class="button"
-                href="https://github.com/hhaaon"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-        </div>
-
-        <div class="contact-bottom">
-            <span>GProckstar</span>
-            <span>Software Builder</span>
+            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">Email me</a>
+            <a class="button" href="https://github.com/hhaaon">GitHub</a>
         </div>
     </footer>
 

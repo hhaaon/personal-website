@@ -13,16 +13,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://hhaaon.github.io/personal-website/blog.html">
     <link rel="canonical" href="https://hhaaon.github.io/personal-website/blog.html">
-    <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0b4a3b">
 
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="./fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./articles.json" as="fetch" crossorigin>
-    <link rel="preload" href="./projects.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="./styles.css">
-    <script src="./navigation.js" defer></script>
-    <script src="./copy.js" defer></script>
     <script src="./config.js" defer></script>
     <script src="./api.js" defer></script>
     <script src="./vendor/marked-18.4.1.js" defer></script>
@@ -40,19 +36,9 @@
     <header class="site-header band">
         <a class="site-name" href="./index.html">GProckstar</a>
 
-        <button
-            type="button"
-            class="menu-toggle button"
-            aria-controls="primary-nav"
-            aria-expanded="false"
-        >
-            Menu
-        </button>
-
-        <nav id="primary-nav" aria-label="Primary navigation">
-            <a href="index.html#work">Work</a>
-            <a href="./blog.html" aria-current="page">Writing</a>
-            <a href="index.html#about">About</a>
+        <nav aria-label="Primary navigation">
+            <a href="./index.html#work">Work</a>
+            <a href="./index.html#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
@@ -60,16 +46,6 @@
     <main id="main">
         <section class="page-intro band">
             <h1>Writing</h1>
-            <p>Ideas, engineering lessons, and reflections.</p>
-            <p>
-                Served by
-                <a
-                    href="https://github.com/hhaaon/blog-api"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >my own blog API</a>,
-                built with Spring Boot and PostgreSQL.
-            </p>
         </section>
 
         <!-- Filled in by blog.js -->
@@ -78,16 +54,8 @@
                 <p class="loading">Loading articles…</p>
                 <noscript>
                     <p>
-                        This list needs JavaScript. You can still read
-                        about <a href="./projects/knowledge.html">Knowledge</a>
-                        and <a href="./projects/knowledge-os.html">Knowledge OS</a>.
-                    </p>
+                        This list needs JavaScript.</p>
                 </noscript>
-            </section>
-
-            <section id="case-studies" hidden>
-                <h2>Case studies</h2>
-                <div class="entries"></div>
             </section>
         </div>
     </main>
@@ -96,34 +64,9 @@
     <footer id="contact" class="contact band">
         <h2>Let's build something meaningful.</h2>
 
-        <p class="contact-description">
-            Have feedback on my projects, an interesting
-            software problem, or an idea worth discussing?
-            I'd love to hear from you.
-        </p>
-
         <div class="actions">
-            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
-                Get in touch
-            </a>
-
-            <button type="button" class="button" data-copy="email" aria-live="polite">
-                Copy email address
-            </button>
-
-            <a
-                class="button"
-                href="https://github.com/hhaaon"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-        </div>
-
-        <div class="contact-bottom">
-            <span>GProckstar</span>
-            <span>Software Builder</span>
+            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">Email me</a>
+            <a class="button" href="https://github.com/hhaaon">GitHub</a>
         </div>
     </footer>
 

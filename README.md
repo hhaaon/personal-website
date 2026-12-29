@@ -4,8 +4,6 @@ My portfolio: **https://hhaaon.github.io/personal-website/**
 
 Plain HTML, CSS and JavaScript, with no framework and no build step.
 
-- **Failure demo:** the homepage lets you switch off parts of my
-  [URL shortener](https://github.com/hhaaon/URL-Shortener) and see what it does.
 - **Writing:** articles come from my own
   [blog API](https://github.com/hhaaon/blog-api), built with Spring Boot and
   PostgreSQL. A daily GitHub Action saves a copy, so articles can be read even

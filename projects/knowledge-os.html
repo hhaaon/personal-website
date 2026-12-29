@@ -13,14 +13,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://hhaaon.github.io/personal-website/projects/knowledge-os.html">
     <link rel="canonical" href="https://hhaaon.github.io/personal-website/projects/knowledge-os.html">
-    <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0b4a3b">
 
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="../fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
-    <script src="../navigation.js" defer></script>
-    <script src="../copy.js" defer></script>
 </head>
 
 <body>
@@ -31,18 +28,8 @@
     <header class="site-header band">
         <a class="site-name" href="../index.html">GProckstar</a>
 
-        <button
-            type="button"
-            class="menu-toggle button"
-            aria-controls="primary-nav"
-            aria-expanded="false"
-        >
-            Menu
-        </button>
-
-        <nav id="primary-nav" aria-label="Primary navigation">
+        <nav aria-label="Primary navigation">
             <a href="../index.html#work">Work</a>
-            <a href="../blog.html">Writing</a>
             <a href="../index.html#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -59,19 +46,14 @@
             <h1>Knowledge OS</h1>
 
             <p class="case-study-intro">
-                A local-first, AI-assisted application designed
-                to help turn stored knowledge into useful insights
-                and learning experiences.
+                An earlier experiment that searches Markdown notes by
+                meaning, built with Python, Streamlit and Ollama.
             </p>
 
             <div class="actions">
                 <a class="button button-solid" href="./knowledge.html">
                     See my current project, Knowledge
                 </a>
-
-                <button type="button" class="button" data-copy="page" aria-live="polite">
-                    Copy project link
-                </button>
             </div>
         </section>
 
@@ -93,8 +75,6 @@
         <!-- The problem -->
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">The problem</p>
-
                 <h2>Collecting knowledge is not the same as using it.</h2>
             </div>
 
@@ -120,137 +100,9 @@
             </div>
         </section>
 
-        <!-- Current functionality -->
-        <section class="case-study-section split band">
-            <div>
-                <p class="case-study-label">Current features</p>
-
-                <h2>What Knowledge OS can do</h2>
-            </div>
-
-            <div class="split-body">
-                <p>
-                    The project is an experimental local application.
-                    Its current implementation includes several
-                    knowledge discovery and learning workflows.
-                </p>
-
-                <div class="feature-grid">
-
-                    <article class="feature-item">
-                        <h3>Knowledge Discovery</h3>
-                        <p>
-                            Ask a question or describe a situation.
-                            The application searches existing notes
-                            for potentially relevant knowledge and
-                            uses a local language model to help
-                            evaluate it.
-                        </p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>Knowledge Library</h3>
-                        <p>
-                            Browse Markdown notes by folder
-                            and read their contents through
-                            the application interface.
-                        </p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>AI Note Enhancement</h3>
-                        <p>
-                            Generate learning-oriented versions
-                            of notes, including questions designed
-                            to support active recall. Original notes
-                            are preserved.
-                        </p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>Batch Enhancement</h3>
-                        <p>
-                            Process multiple notes and save
-                            enhanced versions separately from
-                            the original knowledge vault.
-                        </p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>Active Recall</h3>
-                        <p>
-                            Answer learning questions and receive
-                            AI-assisted feedback. Review results
-                            are not yet persisted between sessions.
-                        </p>
-                    </article>
-
-                    <article class="feature-item">
-                        <h3>Optional Web Research</h3>
-                        <p>
-                            Supplement local notes with external
-                            research when internet access is
-                            explicitly enabled.
-                        </p>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical approach -->
-        <section class="case-study-section split band">
-            <div>
-                <p class="case-study-label">The approach</p>
-
-                <h2>Built around local knowledge.</h2>
-            </div>
-
-            <div class="split-body">
-                <p>
-                    Knowledge OS reads Markdown files from a
-                    personal knowledge vault and extracts passages
-                    that can be searched.
-                </p>
-
-                <p>
-                    Semantic retrieval helps identify potentially
-                    relevant passages. A locally running language
-                    model can then help assess their usefulness
-                    in the context of a question or situation.
-                </p>
-
-                <p>
-                    The application also provides interfaces
-                    for exploring notes, generating learning
-                    exercises, and evaluating recall.
-                </p>
-
-                <h3>Technology</h3>
-
-                <ul class="technology-list">
-                    <li>Python</li>
-                    <li>Streamlit</li>
-                    <li>Ollama and Qwen</li>
-                    <li>Sentence Transformers</li>
-                    <li>Markdown / Obsidian</li>
-                    <li>Tavily (optional)</li>
-                    <li>pytest</li>
-                </ul>
-
-                <p>
-                    The original vault remains read-only in the
-                    documented workflows. Enhanced notes are
-                    written to a separate location.
-                </p>
-            </div>
-        </section>
-
         <!-- Lessons -->
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">Lessons learned</p>
-
                 <h2>Relevant information is not always useful information.</h2>
             </div>
 
@@ -266,22 +118,12 @@
                     to a question without helping solve the
                     underlying problem.
                 </p>
-
-                <p>
-                    This changed how I think about AI-assisted
-                    knowledge systems. Retrieval is only one
-                    part of the problem. The application also
-                    needs to evaluate context, usefulness,
-                    and the quality of its evidence.
-                </p>
             </div>
         </section>
 
         <!-- Limitations -->
         <section class="case-study-section split band">
             <div>
-                <p class="case-study-label">Limitations</p>
-
                 <h2>Still experimental.</h2>
             </div>
 
@@ -297,38 +139,10 @@
                         may contain errors and require verification.
                     </li>
                     <li>
-                        Advanced discovery of non-obvious
-                        knowledge connections remains experimental.
-                    </li>
-                    <li>
-                        Active-recall results are not yet persisted.
-                    </li>
-                    <li>
-                        Spaced repetition is not implemented.
-                    </li>
-                    <li>
                         Public hosting, authentication, and
                         multi-user access are not supported.
                     </li>
                 </ul>
-            </div>
-        </section>
-
-        <!-- Final action -->
-        <section class="case-study-section split band">
-            <div>
-                <p class="case-study-label">Explore the project</p>
-
-                <h2>Built to learn, experiment, and improve.</h2>
-            </div>
-
-            <div class="split-body">
-                <p>
-                    I still work on the same question: how software
-                    and local AI can make saved knowledge useful.
-                </p>
-
-                <a href="./knowledge.html">Read about my current project, Knowledge</a>
             </div>
         </section>
 
@@ -339,34 +153,9 @@
     <footer id="contact" class="contact band">
         <h2>Let's build something meaningful.</h2>
 
-        <p class="contact-description">
-            Have feedback on my projects, an interesting
-            software problem, or an idea worth discussing?
-            I'd love to hear from you.
-        </p>
-
         <div class="actions">
-            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
-                Get in touch
-            </a>
-
-            <button type="button" class="button" data-copy="email" aria-live="polite">
-                Copy email address
-            </button>
-
-            <a
-                class="button"
-                href="https://github.com/hhaaon"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-        </div>
-
-        <div class="contact-bottom">
-            <span>GProckstar</span>
-            <span>Software Builder</span>
+            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">Email me</a>
+            <a class="button" href="https://github.com/hhaaon">GitHub</a>
         </div>
     </footer>
 

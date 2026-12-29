@@ -14,6 +14,11 @@ function paragraphsOf(text) {
     return text.trim().split(/\n\s*\n/);
 }
 
+function firstSentenceOf(text) {
+    const [opening] = paragraphsOf(text);
+    return opening.match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? opening;
+}
+
 function link(address, text, className = "") {
     const element = document.createElement("a");
     element.href = address;

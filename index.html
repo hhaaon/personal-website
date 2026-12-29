@@ -13,17 +13,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://hhaaon.github.io/personal-website/">
     <link rel="canonical" href="https://hhaaon.github.io/personal-website/">
-    <meta name="theme-color" content="#f0f1f3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0b4a3b">
 
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="./fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./articles.json" as="fetch" crossorigin>
     <link rel="preload" href="./projects.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="./styles.css">
-    <script src="./navigation.js" defer></script>
-    <script src="./copy.js" defer></script>
-    <script src="./outage.js" defer></script>
     <script src="./config.js" defer></script>
     <script src="./api.js" defer></script>
     <script src="./parts.js" defer></script>
@@ -38,18 +34,8 @@
     <header class="site-header band">
         <a class="site-name" href="./index.html">GProckstar</a>
 
-        <button
-            type="button"
-            class="menu-toggle button"
-            aria-controls="primary-nav"
-            aria-expanded="false"
-        >
-            Menu
-        </button>
-
-        <nav id="primary-nav" aria-label="Primary navigation">
+        <nav aria-label="Primary navigation">
             <a href="#work">Work</a>
-            <a href="./blog.html">Writing</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -59,108 +45,17 @@
 
         <!-- Hero -->
         <section class="hero band">
-            <div class="hero-text">
-                <h1>I build software that keeps working when parts of it fail.</h1>
+            <h1>I build software that keeps working when parts of it fail.</h1>
 
-                <div>
-                    <p>
-                        I'm Nguyen Huu Hao, a software builder working
-                        with Java, Spring Boot, PostgreSQL and React.
-                    </p>
-
-                    <p>
-                        Currently building
-                        <a href="./projects/knowledge.html">Knowledge</a>,
-                        a private library for ideas with AI that
-                        runs on your own computer.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Updated by outage.js. The text here is the case with Redis down. -->
-            <div id="outage" class="outage" role="group" aria-labelledby="outage-title">
-                <div class="outage-top">
-                    <h2 id="outage-title">Try it: break my URL shortener</h2>
-
-                    <div class="part-switches">
-                    <button
-                        type="button"
-                        role="switch"
-                        id="switch-redis"
-                        class="part-switch"
-                        aria-checked="false"
-                        disabled
-                    >
-                        <span class="switch-track" aria-hidden="true"></span>
-                        <span>Redis</span>
-                        <span class="switch-state" aria-hidden="true">Down</span>
-                    </button>
-
-                    <button
-                        type="button"
-                        role="switch"
-                        id="switch-postgres"
-                        class="part-switch"
-                        aria-checked="true"
-                        disabled
-                    >
-                        <span class="switch-track" aria-hidden="true"></span>
-                        <span>PostgreSQL</span>
-                        <span class="switch-state" aria-hidden="true">Running</span>
-                    </button>
-                    </div>
-                </div>
-
-                <div aria-live="polite">
-                    <div class="lane" data-request="open">
-                        <p class="request">Someone opens a short link</p>
-                        <div class="step" data-part="redis" data-state="down">
-                            <span class="step-name">Redis</span>
-                            <span class="step-text">Down, so skip it</span>
-                        </div>
-                        <div class="step" data-part="postgres" data-state="used">
-                            <span class="step-name">PostgreSQL</span>
-                            <span class="step-text">Finds the link</span>
-                        </div>
-
-                        <p class="result" data-kind="ok">
-                            <strong>The link still opens</strong>
-                            <span>Just a little slower</span>
-                        </p>
-                    </div>
-
-                    <div class="lane" data-request="create">
-                        <p class="request">Someone creates a short link</p>
-                        <div class="step" data-part="redis" data-state="down">
-                            <span class="step-name">Redis</span>
-                            <span class="step-text">Down, so it can't count requests</span>
-                        </div>
-                        <div class="step" data-part="postgres" data-state="idle">
-                            <span class="step-name">PostgreSQL</span>
-                            <span class="step-text">Never asked</span>
-                        </div>
-
-                        <p class="result" data-kind="refused">
-                            <strong>Refused on purpose</strong>
-                            <span>Or an outage would let everyone in</span>
-                        </p>
-                    </div>
-                </div>
-
-                <p class="outage-note">
-                    A simulation of the rules in
-                    <a
-                        href="https://github.com/hhaaon/URL-Shortener"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >the real code</a>.
-                </p>
-            </div>
+            <p>
+                I'm Nguyen Huu Hao, a software builder working
+                with Java, Spring Boot, PostgreSQL and React.
+            </p>
         </section>
 
-        <!-- Selected Work -->
-        <section id="work" class="selected-work band">
-            <h2>Selected work</h2>
+        <!-- Work -->
+        <section id="work" class="work band">
+            <h2 class="visually-hidden">Work</h2>
 
             <!-- Filled in by home.js. Edit the projects in the blog editor. -->
             <div id="projects">
@@ -176,7 +71,7 @@
 
         <!-- Filled in by home.js. Hidden while there are no articles. -->
         <section id="latest-writing" class="split band" hidden>
-            <h2>Latest writing</h2>
+            <h2>Writing</h2>
 
             <div class="split-body">
                 <ul></ul>
@@ -185,8 +80,8 @@
         </section>
 
         <!-- About -->
-        <section id="about" class="split band">
-            <h2>About me</h2>
+        <section id="about" class="about split band">
+            <h2>About</h2>
 
             <div class="split-body">
                 <p class="lead">
@@ -196,52 +91,11 @@
                 </p>
 
                 <p>
-                    Most of my work is backend development in Java
-                    and Spring Boot. I test against real PostgreSQL
-                    and Redis instead of stand-ins, because a fake
-                    database can't show that a constraint or a
-                    transaction really works.
-                </p>
-
-                <p>
+                    Most of my work is backend development. I test
+                    against real databases instead of stand-ins, and
                     I learn by building the pieces a framework
-                    usually hides. I have written sessions, CSRF checks
-                    and a rate limiter by hand to understand what
-                    each one protects against.
+                    usually hides.
                 </p>
-
-                <p>
-                    My long-term goal is to use software engineering
-                    and emerging technologies to create products
-                    that solve meaningful problems for people.
-                </p>
-
-                <dl class="skills">
-                    <div>
-                        <dt>Backend</dt>
-                        <dd>Java, Spring Boot, Spring Security, JPA, JDBC</dd>
-                    </div>
-                    <div>
-                        <dt>Data</dt>
-                        <dd>PostgreSQL, Redis, Flyway</dd>
-                    </div>
-                    <div>
-                        <dt>Frontend</dt>
-                        <dd>React, TypeScript, HTML, CSS</dd>
-                    </div>
-                    <div>
-                        <dt>Testing</dt>
-                        <dd>JUnit, Mockito, Testcontainers</dd>
-                    </div>
-                    <div>
-                        <dt>Delivery</dt>
-                        <dd>Docker, GitHub Actions</dd>
-                    </div>
-                    <div>
-                        <dt>Local AI</dt>
-                        <dd>Ollama, search by meaning</dd>
-                    </div>
-                </dl>
             </div>
         </section>
 
@@ -251,34 +105,9 @@
     <footer id="contact" class="contact band">
         <h2>Let's build something meaningful.</h2>
 
-        <p class="contact-description">
-            Have feedback on my projects, an interesting
-            software problem, or an idea worth discussing?
-            I'd love to hear from you.
-        </p>
-
         <div class="actions">
-            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">
-                Get in touch
-            </a>
-
-            <button type="button" class="button" data-copy="email" aria-live="polite">
-                Copy email address
-            </button>
-
-            <a
-                class="button"
-                href="https://github.com/hhaaon"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-        </div>
-
-        <div class="contact-bottom">
-            <span>GProckstar</span>
-            <span>Software Builder</span>
+            <a class="button button-solid" href="mailto:haonguyenhuu6@gmail.com">Email me</a>
+            <a class="button" href="https://github.com/hhaaon">GitHub</a>
         </div>
     </footer>
 
