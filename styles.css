@@ -746,6 +746,13 @@ a:hover {
    styles so they take precedence.
 ======================================== */
 
+@media (max-width: 480px) {
+    .site-header nav {
+        gap: 14px;
+        font-size: 1rem;
+    }
+}
+
 @media (max-width: 800px) {
     .split,
     .project,
